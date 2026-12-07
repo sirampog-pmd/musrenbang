@@ -347,6 +347,227 @@ html.dark input[type="radio"]:checked + div .text-xs.font-bold {color: #93c5fd;}
     padding: 1.5rem 1.25rem;
   }
 }
+/* ========== AUTO-PLAY PRESENTASI ========== */
+#alur-autoplay-progress-wrapper {
+  transition: opacity 0.3s ease;
+}
+
+/* Saat autoplay aktif, progress bar "mengalir" mulus */
+#alur-autoplay-progress.autoplay-active {
+  transition: width linear;
+}
+
+/* Efek pulse di tombol play saat aktif */
+#alur-autoplay-btn.playing {
+  background: linear-gradient(135deg, #10b981, #059669);
+  animation: autoplayPulse 2s ease-in-out infinite;
+}
+@keyframes autoplayPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6); }
+  50%      { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+}
+
+/* Badge countdown di slide cover/aktif */
+.alur-autoplay-badge {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.75rem;
+  background: rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 9999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #fff;
+  backdrop-filter: blur(6px);
+  pointer-events: none;
+}
+.alur-autoplay-badge .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: #10b981;
+  animation: autoplayDotBlink 1s ease-in-out infinite;
+}
+@keyframes autoplayDotBlink {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.3; }
+}
+/* ========== TRANSISI DRAMATIS SLIDE ========== */
+.alur-slide {
+  /* Override transition lama dengan easing sinematik */
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+              filter 0.6s ease;
+  filter: blur(0);
+}
+
+/* Slide keluar ke kiri — lebih dramatis dengan blur */
+.alur-slide.exit-left {
+  opacity: 0;
+  transform: translateX(-80px) scale(0.92);
+  filter: blur(6px);
+}
+
+/* Slide masuk dari kanan — zoom + fade */
+.alur-slide:not(.active):not(.exit-left) {
+  opacity: 0;
+  transform: translateX(60px) scale(0.94);
+  filter: blur(4px);
+}
+
+/* Slide aktif — muncul dengan scale penuh */
+.alur-slide.active {
+  opacity: 1;
+  transform: translateX(0) scale(1);
+  filter: blur(0);
+}
+
+/* Stagger animation untuk anak-anak slide */
+.alur-slide.active .slide-kicker {
+  animation: dramaticSlideDown 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+}
+.alur-slide.active h2 {
+  animation: dramaticSlideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+}
+.alur-slide.active .slide-divider {
+  animation: dramaticGrow 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.45s both;
+  transform-origin: left;
+}
+.alur-slide.active .slide-content {
+  animation: dramaticFadeIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.55s both;
+}
+
+/* Animasi stagger untuk kartu dalam slide */
+.alur-slide.active .slide-card {
+  animation: dramaticCardPop 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.alur-slide.active .slide-card:nth-child(1) { animation-delay: 0.6s; }
+.alur-slide.active .slide-card:nth-child(2) { animation-delay: 0.7s; }
+.alur-slide.active .slide-card:nth-child(3) { animation-delay: 0.8s; }
+.alur-slide.active .slide-card:nth-child(4) { animation-delay: 0.9s; }
+.alur-slide.active .slide-card:nth-child(5) { animation-delay: 1.0s; }
+.alur-slide.active .slide-card:nth-child(6) { animation-delay: 1.1s; }
+.alur-slide.active .slide-card:nth-child(7) { animation-delay: 1.2s; }
+.alur-slide.active .slide-card:nth-child(8) { animation-delay: 1.3s; }
+
+/* Baris tabel muncul berurutan */
+.alur-slide.active table tbody tr {
+  animation: dramaticRowSlide 0.5s ease-out both;
+}
+.alur-slide.active table tbody tr:nth-child(1) { animation-delay: 0.6s; }
+.alur-slide.active table tbody tr:nth-child(2) { animation-delay: 0.7s; }
+.alur-slide.active table tbody tr:nth-child(3) { animation-delay: 0.8s; }
+.alur-slide.active table tbody tr:nth-child(4) { animation-delay: 0.9s; }
+.alur-slide.active table tbody tr:nth-child(5) { animation-delay: 1.0s; }
+.alur-slide.active table tbody tr:nth-child(6) { animation-delay: 1.1s; }
+.alur-slide.active table tbody tr:nth-child(7) { animation-delay: 1.2s; }
+
+/* List item stagger */
+.alur-slide.active ul li {
+  animation: dramaticListSlide 0.5s ease-out both;
+}
+.alur-slide.active ul li:nth-child(1) { animation-delay: 0.6s; }
+.alur-slide.active ul li:nth-child(2) { animation-delay: 0.7s; }
+.alur-slide.active ul li:nth-child(3) { animation-delay: 0.8s; }
+.alur-slide.active ul li:nth-child(4) { animation-delay: 0.9s; }
+.alur-slide.active ul li:nth-child(5) { animation-delay: 1.0s; }
+.alur-slide.active ul li:nth-child(6) { animation-delay: 1.1s; }
+.alur-slide.active ul li:nth-child(7) { animation-delay: 1.2s; }
+
+/* Keyframes */
+@keyframes dramaticSlideDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes dramaticSlideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes dramaticFadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes dramaticGrow {
+  from { opacity: 0; transform: scaleX(0); }
+  to   { opacity: 1; transform: scaleX(1); }
+}
+@keyframes dramaticCardPop {
+  0%   { opacity: 0; transform: translateY(16px) scale(0.96); }
+  60%  { opacity: 1; transform: translateY(-3px) scale(1.01); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes dramaticRowSlide {
+  from { opacity: 0; transform: translateX(-20px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes dramaticListSlide {
+  from { opacity: 0; transform: translateX(-15px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* ========== INDIKATOR NARASI ========== */
+/* Overlay pulse di slide saat narasi aktif */
+.alur-slide.narrating::before {
+  content: '';
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #3b82f6;
+  box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7);
+  animation: narratingPulse 1.5s infinite;
+  z-index: 5;
+}
+@keyframes narratingPulse {
+  0%   { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7); }
+  70%  { box-shadow: 0 0 0 12px rgba(59, 130, 246, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0); }
+}
+
+/* Bar progres narasi di bawah slide */
+.alur-narasi-progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #3b82f6, #8b5cf6, #ec4899);
+  border-radius: 0 9999px 9999px 0;
+  transition: width 0.1s linear;
+  z-index: 5;
+}
+
+/* Efek muted di tombol */
+#alur-narasi-btn.muted {
+  background: #6b7280 !important;
+}
+
+/* Responsive: kecilkan animasi di HP */
+@media (max-width: 640px) {
+  .alur-slide {
+    transition-duration: 0.4s;
+  }
+  .alur-slide.active .slide-card,
+  .alur-slide.active h2,
+  .alur-slide.active .slide-content {
+    animation-duration: 0.5s;
+  }
+}
+
+/* Aksesibilitas: kurangi animasi jika user prefer */
+@media (prefers-reduced-motion: reduce) {
+  .alur-slide,
+  .alur-slide.active * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 min-h-screen flex flex-col">
@@ -431,6 +652,21 @@ html.dark input[type="radio"]:checked + div .text-xs.font-bold {color: #93c5fd;}
             <i data-lucide="unlock" class="w-4 h-4"></i>
             Buka Aplikasi
           </button>
+		  <!-- Tombol Guest -->
+			<div class="relative my-4">
+			  <div class="absolute inset-0 flex items-center">
+				<div class="w-full border-t border-white/20"></div>
+			  </div>
+			  <div class="relative flex justify-center text-xs">
+				<span class="px-3 bg-transparent text-blue-200">atau</span>
+			  </div>
+			</div>
+
+			<button type="button" onclick="enterAsGuest()"
+			  class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold text-sm transition">
+			  <i data-lucide="eye" class="w-4 h-4"></i>
+			  Masuk sebagai Guest (Lihat Saja)
+			</button>
         </form>
 
         <button type="button" onclick="goToSlide1()"
@@ -1278,7 +1514,33 @@ html.dark input[type="radio"]:checked + div .text-xs.font-bold {color: #93c5fd;}
 			</div>
 			<span id="alur-slide-counter" class="text-xs font-bold text-slate-600 dark:text-slate-300 whitespace-nowrap">1 / 8</span>
 		  </div>
-
+		        <!-- Narasi Suara Toggle -->
+		  <button onclick="toggleNarasi()" id="alur-narasi-btn" title="Narasi Suara (N)"
+			class="p-1.5 rounded-md bg-blue-600 hover:bg-blue-700 text-white transition relative"
+			aria-label="Toggle narasi suara">
+			<i data-lucide="volume-2" id="alur-narasi-icon" class="w-3.5 h-3.5"></i>
+			<span id="alur-narasi-indicator" class="hidden absolute -top-1 -right-1 w-2.5 h-2.5 bg-rose-500 rounded-full border border-white"></span>
+		  </button>
+			<!-- Auto-Play Controls -->
+		  <div class="flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+			<button onclick="toggleAlurAutoplay()" id="alur-autoplay-btn" title="Play / Pause Auto-Play (P)"
+			  class="p-1.5 rounded-md bg-emerald-600 hover:bg-emerald-700 text-white transition"
+			  aria-label="Toggle auto-play">
+			  <i data-lucide="play" id="alur-autoplay-icon" class="w-3.5 h-3.5"></i>
+			</button>
+			<select id="alur-autoplay-speed" onchange="setAlurAutoplaySpeed(this.value)" title="Durasi per slide"
+			  class="text-[11px] font-bold bg-transparent border-none outline-none text-slate-700 dark:text-slate-200 cursor-pointer pr-1">
+			  <option value="5">5 detik</option>
+			  <option value="10" selected>10 detik</option>
+			  <option value="15">15 detik</option>
+			  <option value="20">20 detik</option>
+			  <option value="30">30 detik</option>
+			</select>
+			<span id="alur-autoplay-countdown" class="hidden text-[11px] font-mono font-bold text-emerald-600 dark:text-emerald-400 min-w-[2.2rem] text-right">
+			  10s
+			</span>
+		  </div>
+		  
 		  <button onclick="prevAlurSlide()" title="Slide Sebelumnya (←)"
 			class="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
 			<i data-lucide="chevron-left" class="w-4 h-4"></i>
@@ -1293,12 +1555,51 @@ html.dark input[type="radio"]:checked + div .text-xs.font-bold {color: #93c5fd;}
 		  </button>
 		</div>
 	  </div>
+	  
+	    <!-- Panel Pengaturan Narasi (collapsible) -->
+	  <div id="alur-narasi-panel" class="hidden bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+		<div class="flex flex-wrap items-center gap-3">
+		  <div class="flex items-center gap-2 flex-1 min-w-[200px]">
+			<label class="text-xs font-bold text-slate-600 dark:text-slate-300 whitespace-nowrap">🎙 Suara:</label>
+			<select id="alur-voice-select" onchange="setNarasiVoice(this.value)"
+			  class="flex-1 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-2 py-1.5 outline-none">
+			  <option value="">Memuat suara...</option>
+			</select>
+		  </div>
+		  <div class="flex items-center gap-2 min-w-[140px]">
+			<label class="text-xs font-bold text-slate-600 dark:text-slate-300 whitespace-nowrap">⚡ Kecepatan:</label>
+			<input type="range" id="alur-rate-slider" min="0.5" max="2" step="0.1" value="1"
+			  oninput="setNarasiRate(this.value)" class="flex-1 accent-gov-600" />
+			<span id="alur-rate-value" class="text-xs font-mono text-slate-500 w-8">1.0x</span>
+		  </div>
+		  <div class="flex items-center gap-2 min-w-[140px]">
+			<label class="text-xs font-bold text-slate-600 dark:text-slate-300 whitespace-nowrap">🔊 Volume:</label>
+			<input type="range" id="alur-volume-slider" min="0" max="1" step="0.1" value="1"
+			  oninput="setNarasiVolume(this.value)" class="flex-1 accent-emerald-600" />
+			<span id="alur-volume-value" class="text-xs font-mono text-slate-500 w-8">100%</span>
+		  </div>
+		  <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300">
+			<input type="checkbox" id="alur-narasi-sync" checked class="accent-gov-600" />
+			Auto-play tunggu narasi selesai
+		  </label>
+		  <button onclick="testNarasi()" class="text-xs px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold">
+			🎤 Tes Suara
+		  </button>
+		</div>
+		<p class="text-[11px] text-slate-500 dark:text-slate-400 mt-2 italic">
+		  💡 Tips: Pilih suara <b>Bahasa Indonesia</b> (jika tersedia di browser). Jika tidak ada, gunakan bahasa Inggris — narasi tetap jalan.
+		</p>
+	  </div>
 
 	  <!-- Container slide -->
 	  <div id="alur-slide-container" class="relative bg-gradient-to-br from-slate-900 via-gov-900 to-slate-900 rounded-2xl shadow-2xl overflow-hidden" style="min-height: 70vh;">
 		<!-- Slide di-render via JS -->
 	  </div>
-
+	  <!-- Progress bar auto-play (animasi) -->
+	  <div id="alur-autoplay-progress-wrapper" class="hidden relative h-1 -mt-1 bg-slate-200 dark:bg-slate-800 rounded-b-2xl overflow-hidden">
+		<div id="alur-autoplay-progress" class="h-full bg-gradient-to-r from-emerald-400 via-gov-500 to-emerald-400 rounded-r-full transition-none" style="width: 0%;"></div>
+	  </div>
+	  
 	  <!-- Navigasi bawah + dot indicator -->
 	  <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-3 shadow-sm flex items-center justify-between gap-2">
 		<button onclick="prevAlurSlide()"
@@ -1591,6 +1892,8 @@ html.dark input[type="radio"]:checked + div .text-xs.font-bold {color: #93c5fd;}
       evaluateAutoConclusion();
       updateAllCalculations();
       renderAlurSlides();
+	  initNarasi();
+	  loadAutoplayPref();
       lucide.createIcons();
 	  
     });
@@ -1620,10 +1923,11 @@ html.dark input[type="radio"]:checked + div .text-xs.font-bold {color: #93c5fd;}
 	const SPLASH_PIN = "522721";
 	const SPLASH_PIN_HINT = "Brebes Beres Sirampog Hebat"; // hint yang muncul kalau salah
 	function initSplashScreen() {
-	  const alreadyLoggedIn = sessionStorage.getItem('everval_logged_in') === 'true';
-	  if (alreadyLoggedIn) {
+	  const status = sessionStorage.getItem('everval_logged_in');
+	  if (status === 'true' || status === 'guest') {
 		const splash = document.getElementById('splash-screen');
 		if (splash) splash.remove();
+		if (status === 'guest') applyGuestMode();
 		return;
 	  }
 	  setTimeout(() => {
@@ -1705,6 +2009,44 @@ html.dark input[type="radio"]:checked + div .text-xs.font-bold {color: #93c5fd;}
 		input.focus();
 	  }
 	}
+	
+	function enterAsGuest() {
+	  sessionStorage.setItem('everval_logged_in', 'guest');
+	  closeSplashWithSuccess();
+	  setTimeout(() => applyGuestMode(), 300);
+	}
+
+	function applyGuestMode() {
+	  const isGuest = sessionStorage.getItem('everval_logged_in') === 'guest';
+	  const tabVerval = document.getElementById('btn-tab-verval');
+	  const tabScoring = document.getElementById('btn-tab-scoring');
+	  if (isGuest) {
+		if (tabVerval) tabVerval.classList.add('hidden');
+		if (tabScoring) tabScoring.classList.add('hidden');
+		switchTab('tab-rekap');
+		document.querySelectorAll('button[onclick*="exportCSV"], button[onclick*="exportJSON"], button[onclick*="loadFromGoogleSheet"]').forEach(btn => {
+		  btn.classList.add('hidden');
+		});
+		const rekapObserver = new MutationObserver(() => {
+		  document.querySelectorAll('#rekap-tbody button[onclick*="editSavedProposal"], #rekap-tbody button[onclick*="deleteSavedProposal"]').forEach(btn => {
+			btn.remove();
+		  });
+		});
+		rekapObserver.observe(document.getElementById('rekap-tbody') || document.body, { childList: true, subtree: true });
+		const brandBadge = document.querySelector('header h1 + span, header .flex.items-center.gap-2');
+		if (brandBadge && !document.getElementById('guest-mode-badge')) {
+		  const badge = document.createElement('span');
+		  badge.id = 'guest-mode-badge';
+		  badge.className = 'ml-2 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300 border border-amber-300';
+		  badge.innerHTML = '👁 Mode Guest';
+		  brandBadge.appendChild(badge);
+		}
+		console.log('👁 Mode Guest aktif — hanya lihat Rekap & Alur Musrenbang');
+	  } else {
+		if (tabVerval) tabVerval.classList.remove('hidden');
+		if (tabScoring) tabScoring.classList.remove('hidden');
+	  }
+	}
 
 	function closeSplashWithSuccess() {
 	  const splash = document.getElementById('splash-screen');
@@ -1763,6 +2105,12 @@ html.dark input[type="radio"]:checked + div .text-xs.font-bold {color: #93c5fd;}
 			renderRekapMap();
 		  }, 200);
       }
+	  if (tabId !== 'tab-alur' && AUTOPLAY_STATE.active) {
+		stopAlurAutoplay();
+	  }
+	  if (tabId !== 'tab-alur' && NARASI_STATE.speaking) {
+		stopNarasi();
+	  }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -2043,12 +2391,29 @@ html.dark input[type="radio"]:checked + div .text-xs.font-bold {color: #93c5fd;}
 
 	  const bar = document.getElementById('alur-progress-bar');
 	  if (bar) bar.style.width = `${((alurCurrentSlide + 1) / total) * 100}%`;
+	  
+	  if (NARASI_STATE.enabled) {
+		setTimeout(() => speakCurrentSlide(), 400);
+	  }	
+	  
+	  // Indikator narasi di slide aktif
+	  const active = document.querySelector('.alur-slide.active');
+	  if (active && NARASI_STATE.enabled) {
+		active.setAttribute('data-narasi-enabled', 'true');
+	  } else if (active) {
+		active.removeAttribute('data-narasi-enabled');
+	  }
+	  
 	}
 
 	function nextAlurSlide() {
 	  if (alurCurrentSlide < ALUR_SLIDES.length - 1) {
 		alurCurrentSlide++;
 		updateAlurUI();
+		if (AUTOPLAY_STATE.active) {
+		  scheduleNextAutoplaySlide();
+		  startAutoplayTicker();
+		}
 	  }
 	}
 
@@ -2056,12 +2421,20 @@ html.dark input[type="radio"]:checked + div .text-xs.font-bold {color: #93c5fd;}
 	  if (alurCurrentSlide > 0) {
 		alurCurrentSlide--;
 		updateAlurUI();
+		if (AUTOPLAY_STATE.active) {
+		  scheduleNextAutoplaySlide();
+		  startAutoplayTicker();
+		}
 	  }
 	}
 
 	function goToAlurSlide(idx) {
 	  alurCurrentSlide = Math.max(0, Math.min(idx, ALUR_SLIDES.length - 1));
 	  updateAlurUI();
+	  if (AUTOPLAY_STATE.active) {
+		scheduleNextAutoplaySlide();
+		startAutoplayTicker();
+	  }
 	}
 
 	function toggleAlurFullscreen() {
@@ -2071,6 +2444,223 @@ html.dark input[type="radio"]:checked + div .text-xs.font-bold {color: #93c5fd;}
 		el.requestFullscreen?.().catch(() => {});
 	  } else {
 		document.exitFullscreen?.();
+	  }
+	}
+
+	// ============== AUTO-PLAY PRESENTASI ALUR MUSRENBANG ==============
+	const AUTOPLAY_STATE = {
+	  active: false,
+	  intervalMs: 10000,          // default 10 detik
+	  timerId: null,              // setTimeout untuk ganti slide
+	  tickerId: null,             // setInterval untuk update countdown
+	  startTime: null,            // timestamp mulai slide
+	  progressRafId: null         // requestAnimationFrame untuk progress bar
+	};
+
+	function toggleAlurAutoplay() {
+	  if (AUTOPLAY_STATE.active) {
+		stopAlurAutoplay();
+	  } else {
+		startAlurAutoplay();
+	  }
+	}
+
+	function startAlurAutoplay() {
+	  AUTOPLAY_STATE.active = true;
+	  updateAutoplayUI();
+	  scheduleNextAutoplaySlide();
+	  startAutoplayTicker();
+	}
+
+	function stopAlurAutoplay(keepProgress = false) {
+	  AUTOPLAY_STATE.active = false;
+	  
+	  if (AUTOPLAY_STATE.timerId) {
+		clearTimeout(AUTOPLAY_STATE.timerId);
+		AUTOPLAY_STATE.timerId = null;
+	  }
+	  if (AUTOPLAY_STATE.tickerId) {
+		clearInterval(AUTOPLAY_STATE.tickerId);
+		AUTOPLAY_STATE.tickerId = null;
+	  }
+	  if (AUTOPLAY_STATE.progressRafId) {
+		cancelAnimationFrame(AUTOPLAY_STATE.progressRafId);
+		AUTOPLAY_STATE.progressRafId = null;
+	  }
+
+	  updateAutoplayUI();
+
+	  if (!keepProgress) {
+		// Reset progress bar
+		const wrapper = document.getElementById('alur-autoplay-progress-wrapper');
+		const bar = document.getElementById('alur-autoplay-progress');
+		if (wrapper) wrapper.classList.add('hidden');
+		if (bar) {
+		  bar.style.transition = 'none';
+		  bar.style.width = '0%';
+		}
+	  }
+	}
+
+	function scheduleNextAutoplaySlide() {
+	  if (AUTOPLAY_STATE.timerId) clearTimeout(AUTOPLAY_STATE.timerId);
+	  AUTOPLAY_STATE.startTime = Date.now();
+
+	  // Jika narasi aktif & sync ON: tunggu narasi selesai, baru ganti slide
+	  if (NARASI_STATE.enabled && NARASI_STATE.syncWithAutoplay && 'speechSynthesis' in window) {
+		// Tunggu sampai narasi selesai
+		const checkSpeaking = () => {
+		  if (!AUTOPLAY_STATE.active) return;
+		  
+		  if (window.speechSynthesis.speaking) {
+			// Masih bicara — cek lagi nanti
+			AUTOPLAY_STATE.timerId = setTimeout(checkSpeaking, 300);
+		  } else {
+			// Narasi selesai — beri jeda 1.5 detik sebelum ganti slide
+			AUTOPLAY_STATE.timerId = setTimeout(() => {
+			  if (alurCurrentSlide >= ALUR_SLIDES.length - 1) {
+				goToAlurSlide(0);
+			  } else {
+				nextAlurSlide();
+			  }
+			  if (AUTOPLAY_STATE.active) scheduleNextAutoplaySlide();
+			}, 1500);
+		  }
+		};
+		
+		// Mulai cek setelah delay singkat agar speech mulai dulu
+		AUTOPLAY_STATE.timerId = setTimeout(checkSpeaking, 500);
+	  } else {
+		// Mode normal: pakai timer fixed
+		AUTOPLAY_STATE.timerId = setTimeout(() => {
+		  if (alurCurrentSlide >= ALUR_SLIDES.length - 1) {
+			goToAlurSlide(0);
+		  } else {
+			nextAlurSlide();
+		  }
+		  if (AUTOPLAY_STATE.active) scheduleNextAutoplaySlide();
+		}, AUTOPLAY_STATE.intervalMs);
+	  }
+	}
+
+	function startAutoplayTicker() {
+	  if (AUTOPLAY_STATE.tickerId) clearInterval(AUTOPLAY_STATE.tickerId);
+	  if (AUTOPLAY_STATE.progressRafId) cancelAnimationFrame(AUTOPLAY_STATE.progressRafId);
+
+	  const wrapper = document.getElementById('alur-autoplay-progress-wrapper');
+	  const bar = document.getElementById('alur-autoplay-progress');
+	  if (wrapper) wrapper.classList.remove('hidden');
+
+	  // Update countdown tiap 100ms
+	  AUTOPLAY_STATE.tickerId = setInterval(() => {
+		if (!AUTOPLAY_STATE.active) return;
+		const elapsed = Date.now() - AUTOPLAY_STATE.startTime;
+		const remaining = Math.max(0, Math.ceil((AUTOPLAY_STATE.intervalMs - elapsed) / 1000));
+		const countdownEl = document.getElementById('alur-autoplay-countdown');
+		if (countdownEl) countdownEl.textContent = `${remaining}s`;
+	  }, 100);
+
+	  // Animasikan progress bar via requestAnimationFrame
+	  const animateProgress = () => {
+		if (!AUTOPLAY_STATE.active) return;
+		const elapsed = Date.now() - AUTOPLAY_STATE.startTime;
+		const pct = Math.min(100, (elapsed / AUTOPLAY_STATE.intervalMs) * 100);
+		if (bar) {
+		  bar.style.transition = 'none';
+		  bar.style.width = `${pct}%`;
+		}
+		if (pct < 100) {
+		  AUTOPLAY_STATE.progressRafId = requestAnimationFrame(animateProgress);
+		}
+	  };
+	  animateProgress();
+	}
+
+	function setAlurAutoplaySpeed(seconds) {
+	  AUTOPLAY_STATE.intervalMs = parseInt(seconds, 10) * 1000;
+	  if (AUTOPLAY_STATE.active) {
+		// Reset timer dengan durasi baru
+		scheduleNextAutoplaySlide();
+		startAutoplayTicker();
+	  }
+	  saveAutoplayPref();
+	}
+
+	function updateAutoplayUI() {
+	  const btn = document.getElementById('alur-autoplay-btn');
+	  const icon = document.getElementById('alur-autoplay-icon');
+	  const countdown = document.getElementById('alur-autoplay-countdown');
+	  const badge = document.getElementById('alur-autoplay-badge');
+
+	  if (AUTOPLAY_STATE.active) {
+		if (btn) {
+		  btn.classList.add('playing');
+		  btn.title = 'Pause Auto-Play (P)';
+		}
+		if (icon) icon.setAttribute('data-lucide', 'pause');
+		if (countdown) {
+		  countdown.classList.remove('hidden');
+		  countdown.textContent = `${Math.ceil(AUTOPLAY_STATE.intervalMs / 1000)}s`;
+		}
+		// Badge di pojok slide
+		const container = document.getElementById('alur-slide-container');
+		if (container && !document.getElementById('alur-autoplay-badge')) {
+		  const b = document.createElement('div');
+		  b.id = 'alur-autoplay-badge';
+		  b.className = 'alur-autoplay-badge';
+		  b.innerHTML = `<span class="dot"></span> AUTO-PLAY`;
+		  container.appendChild(b);
+		}
+	  } else {
+		if (btn) {
+		  btn.classList.remove('playing');
+		  btn.title = 'Play Auto-Play (P)';
+		}
+		if (icon) icon.setAttribute('data-lucide', 'play');
+		if (countdown) countdown.classList.add('hidden');
+		if (badge) badge.remove();
+	  }
+	  lucide.createIcons();
+	}
+
+	function saveAutoplayPref() {
+	  try { localStorage.setItem('everval_autoplay_speed', String(AUTOPLAY_STATE.intervalMs)); } catch (e) {}
+	}
+
+	function loadAutoplayPref() {
+	  try {
+		const saved = parseInt(localStorage.getItem('everval_autoplay_speed'), 10);
+		if (!isNaN(saved) && saved >= 3000) {
+		  AUTOPLAY_STATE.intervalMs = saved;
+		  const speedSelect = document.getElementById('alur-autoplay-speed');
+		  const seconds = String(saved / 1000);
+		  if (speedSelect) {
+			// Tambah opsi jika belum ada (misal custom durasi)
+			if (!Array.from(speedSelect.options).some(o => o.value === seconds)) {
+			  const opt = document.createElement('option');
+			  opt.value = seconds;
+			  opt.textContent = `${seconds} detik`;
+			  speedSelect.appendChild(opt);
+			}
+			speedSelect.value = seconds;
+		  }
+		}
+	  } catch (e) {}
+	}
+
+	// Interaksi manual → pause auto-play (kecuali user sedang klik kontrol autoplay sendiri)
+	function pauseAutoplayOnManualInteraction() {
+	  if (AUTOPLAY_STATE.active) {
+		stopAlurAutoplay();
+		Swal.fire({
+		  toast: true,
+		  position: 'top-end',
+		  icon: 'info',
+		  title: 'Auto-play dihentikan',
+		  text: 'Klik tombol ▶ untuk melanjutkan',
+		  showConfirmButton: false,
+		  timer: 1500
+		});
 	  }
 	}
 
@@ -2097,8 +2687,297 @@ html.dark input[type="radio"]:checked + div .text-xs.font-bold {color: #93c5fd;}
 	  } else if (e.key.toLowerCase() === 'f') {
 		e.preventDefault();
 		toggleAlurFullscreen();
+	  } else if (e.key.toLowerCase() === 'p') {
+		e.preventDefault();
+		toggleAlurAutoplay();
+	  } else if (e.key.toLowerCase() === 'n') {
+		e.preventDefault();
+		toggleNarasi();
+	  }	
+	});
+
+	// ============== NARASI SUARA PER SLIDE ==============
+	const NARASI_STATE = {
+	  enabled: false,
+	  voice: null,
+	  rate: 1.0,
+	  volume: 1.0,
+	  speaking: false,
+	  utterance: null,
+	  progressTimerId: null,
+	  voicesLoaded: false,
+	  syncWithAutoplay: true
+	};
+
+	// Teks narasi per slide — bisa disesuaikan dengan gaya bahasa Anda
+	const ALUR_NARASI = [
+	  // Slide 1 — Cover
+	  "Selamat datang di presentasi Alur Pelaksanaan Musrenbang R K P D Kabupaten Brebes tahun dua ribu dua puluh delapan, untuk Kecamatan Sirampog. Mari kita mulai perjalanan memahami tahapan Musrenbang bersama.",
+	  
+	  // Slide 2 — Kedudukan & Fungsi
+	  "Pada bagian pertama, kita pahami kedudukan dan fungsi Musrenbang. Musrenbang RKPD Kabupaten di Kecamatan merupakan forum pembahasan hasil Musrenbang Desa atau Kelurahan untuk penajaman, penyelarasan, klarifikasi, dan kesepakatan usulan pembangunan. Perlu diingat, forum ini bukan untuk mengakomodasi seluruh usulan secara otomatis. Melainkan memastikan setiap usulan memenuhi empat prinsip tepat: tepat masalah, tepat sasaran, tepat kewenangan, dan tepat prioritas.",
+	  
+	  // Slide 3 — Tujuan
+	  "Bagian kedua, tujuan Musrenbang tahun dua ribu dua puluh delapan. Ada enam tujuan utama: pertama, penajaman terhadap permasalahan dan kebutuhan pembangunan. Kedua, penyelarasan usulan dengan sasaran prioritas Kabupaten Brebes. Ketiga, klarifikasi kewenangan, lokasi, sasaran, kebutuhan, dan kesiapan teknis. Keempat, identifikasi kebutuhan lintas desa atau lintas sektor. Kelima, penyusunan urutan prioritas usulan kecamatan. Dan keenam, menghasilkan daftar usulan berkualitas sebagai bahan penyusunan RKPD tahun dua ribu dua puluh delapan.",
+	  
+	  // Slide 4 — Tahapan Persiapan
+	  "Bagian ketiga, tahapan persiapan. Camat membentuk Tim Verifikasi dan Validasi melalui Surat Keputusan Camat. Tim ini terdiri dari ASN pemerintah kecamatan dan ASN UPT perangkat daerah. Ketua Tim Verval adalah Kepala Seksi Pemberdayaan Masyarakat Desa. Ada tiga tugas utama tim: merekap semua usulan, melakukan validasi dan verifikasi terhadap lima aspek, serta melakukan skoring untuk usulan infrastruktur prioritas satu.",
+	  
+	  // Slide 5 — Verifikasi Awal
+	  "Bagian keempat, verifikasi awal. Sebelum Musrenbang kecamatan dilaksanakan, setiap usulan desa harus diverifikasi memenuhi tujuh syarat. Mulai dari telah dibahas dalam Berita Acara Musrenbang Desa, permasalahan yang jelas, lokasi dan volume yang teridentifikasi, kelompok penerima manfaat yang jelas, kewenangan penyelenggara yang dapat ditentukan, sesuai peraturan perundang-undangan, hingga tersedianya data pendukung yang memadai.",
+	  
+	  // Slide 6 — Penentuan Prioritas
+	  "Bagian kelima, penentuan prioritas usulan. Dilakukan secara objektif, transparan, dan dapat dipertanggungjawabkan. Ada enam kriteria dengan bobot berbeda: kesesuaian prioritas daerah dan kewenangan dua puluh lima persen, urgensi masalah dua puluh persen, jangkauan dan kelompok sasaran dua puluh persen, kesiapan lokasi lima belas persen, dampak langsung bagi warga lima belas persen, dan kinerja pelunasan pajak daerah sebesar lima persen. Total bobot seratus persen. Hasil penilaian ini menjadi alat bantu musyawarah, bukan pengganti prinsip partisipasi dan kesepakatan.",
+	  
+	  // Slide 7 — Hasil yang Diharapkan
+	  "Bagian keenam, hasil yang diharapkan. Musrenbang kecamatan menghasilkan Daftar Prioritas Kecamatan, yang berisi maksimal tiga usulan infrastruktur, daftar usulan bantuan keuangan, dan daftar usulan tematik. Setiap desa maksimal mengusulkan empat usulan: dua infrastruktur, satu tematik, dan satu bantuan keuangan. Penting dicatat, usulan yang telah dibahas tidak dapat diubah, karena perubahan akan berimplikasi pada alur waktu penyusunan dokumen perencanaan tahun dua ribu dua puluh delapan.",
+	  
+	  // Slide 8 — Tema Pembangunan
+	  "Terakhir, tema pembangunan Kabupaten Brebes tahun dua ribu dua puluh delapan: Mewujudkan Tata Kelola Pemerintahan yang Berintegritas, Demokratis, Partisipatif, dan Adaptif untuk mendukung Pemerataan Ekonomi Hijau. Ada empat fokus utama: digitalisasi tata kelola pemerintahan, penegakan hukum berbasis teknologi, digitalisasi infrastruktur desa, serta penguatan BUMDes. Demikian presentasi alur Musrenbang. Sirampog Hebat, Brebes Beres. Terima kasih."
+	];
+
+	// Inisialisasi suara
+	function initNarasi() {
+	  if (!('speechSynthesis' in window)) {
+		console.warn('[Narasi] Browser tidak mendukung Web Speech API');
+		const btn = document.getElementById('alur-narasi-btn');
+		if (btn) {
+		  btn.disabled = true;
+		  btn.title = 'Browser tidak mendukung narasi suara';
+		  btn.classList.add('opacity-40', 'cursor-not-allowed');
+		}
+		return;
+	  }
+
+	  // Load voices (beberapa browser butuh waktu)
+	  const loadVoices = () => {
+		const voices = window.speechSynthesis.getVoices();
+		if (voices.length === 0) return;
+
+		NARASI_STATE.voicesLoaded = true;
+		const select = document.getElementById('alur-voice-select');
+		if (!select) return;
+
+		// Urutkan: Indonesia dulu, lalu Inggris, lalu sisanya
+		const sorted = [...voices].sort((a, b) => {
+		  const aId = a.lang.toLowerCase().startsWith('id') ? 0 : a.lang.toLowerCase().startsWith('en') ? 1 : 2;
+		  const bId = b.lang.toLowerCase().startsWith('id') ? 0 : b.lang.toLowerCase().startsWith('en') ? 1 : 2;
+		  return aId - bId;
+		});
+
+		select.innerHTML = sorted.map(v => 
+		  `<option value="${v.name}">${v.name} (${v.lang})${v.lang.startsWith('id') ? ' 🇮🇩' : ''}</option>`
+		).join('');
+
+		// Pilih voice Indonesia pertama jika ada, else default
+		const idVoice = sorted.find(v => v.lang.toLowerCase().startsWith('id'));
+		const chosen = idVoice || sorted[0];
+		if (chosen) {
+		  NARASI_STATE.voice = chosen;
+		  select.value = chosen.name;
+		}
+
+		// Muat preferensi dari localStorage
+		loadNarasiPrefs();
+	  };
+
+	  loadVoices();
+	  window.speechSynthesis.onvoiceschanged = loadVoices;
+
+	  // Fallback jika onvoiceschanged tidak fire
+	  setTimeout(loadVoices, 500);
+	  setTimeout(loadVoices, 1500);
+	}
+
+	function loadNarasiPrefs() {
+	  try {
+		const saved = JSON.parse(localStorage.getItem('everval_narasi_prefs') || '{}');
+		if (saved.rate) {
+		  NARASI_STATE.rate = saved.rate;
+		  const rateSlider = document.getElementById('alur-rate-slider');
+		  if (rateSlider) rateSlider.value = saved.rate;
+		  const rateVal = document.getElementById('alur-rate-value');
+		  if (rateVal) rateVal.textContent = `${saved.rate.toFixed(1)}x`;
+		}
+		if (saved.volume !== undefined) {
+		  NARASI_STATE.volume = saved.volume;
+		  const volSlider = document.getElementById('alur-volume-slider');
+		  if (volSlider) volSlider.value = saved.volume;
+		  const volVal = document.getElementById('alur-volume-value');
+		  if (volVal) volVal.textContent = `${Math.round(saved.volume * 100)}%`;
+		}
+		if (saved.syncWithAutoplay !== undefined) {
+		  NARASI_STATE.syncWithAutoplay = saved.syncWithAutoplay;
+		  const sync = document.getElementById('alur-narasi-sync');
+		  if (sync) sync.checked = saved.syncWithAutoplay;
+		}
+		if (saved.voiceName) {
+		  const select = document.getElementById('alur-voice-select');
+		  if (select) {
+			const opt = Array.from(select.options).find(o => o.value === saved.voiceName);
+			if (opt) {
+			  select.value = saved.voiceName;
+			  const voices = window.speechSynthesis.getVoices();
+			  NARASI_STATE.voice = voices.find(v => v.name === saved.voiceName) || NARASI_STATE.voice;
+			}
+		  }
+		}
+	  } catch (e) {}
+	}
+
+	function saveNarasiPrefs() {
+	  try {
+		localStorage.setItem('everval_narasi_prefs', JSON.stringify({
+		  rate: NARASI_STATE.rate,
+		  volume: NARASI_STATE.volume,
+		  voiceName: NARASI_STATE.voice?.name || '',
+		  syncWithAutoplay: NARASI_STATE.syncWithAutoplay
+		}));
+	  } catch (e) {}
+	}
+
+	function toggleNarasi() {
+	  NARASI_STATE.enabled = !NARASI_STATE.enabled;
+
+	  const btn = document.getElementById('alur-narasi-btn');
+	  const icon = document.getElementById('alur-narasi-icon');
+	  const indicator = document.getElementById('alur-narasi-indicator');
+	  const panel = document.getElementById('alur-narasi-panel');
+
+	  if (NARASI_STATE.enabled) {
+		if (btn) {
+		  btn.classList.remove('muted');
+		  btn.classList.add('bg-blue-600');
+		}
+		if (icon) icon.setAttribute('data-lucide', 'volume-2');
+		if (indicator) indicator.classList.add('hidden');
+		if (panel) panel.classList.remove('hidden');
+
+		// Bacakan slide saat ini
+		speakCurrentSlide();
+
+		Swal.fire({
+		  toast: true,
+		  position: 'top-end',
+		  icon: 'info',
+		  title: 'Narasi aktif',
+		  text: 'Suara akan membacakan tiap slide',
+		  showConfirmButton: false,
+		  timer: 1800
+		});
+	  } else {
+		if (btn) {
+		  btn.classList.remove('bg-blue-600');
+		  btn.classList.add('muted');
+		}
+		if (icon) icon.setAttribute('data-lucide', 'volume-x');
+		if (indicator) indicator.classList.remove('hidden');
+		if (panel) panel.classList.add('hidden');
+
+		stopNarasi();
+	  }
+	  lucide.createIcons();
+	}
+
+	function speakCurrentSlide() {
+	  if (!NARASI_STATE.enabled) return;
+	  const text = ALUR_NARASI[alurCurrentSlide];
+	  if (!text) return;
+
+	  stopNarasi();
+
+	  const utter = new SpeechSynthesisUtterance(text);
+	  utter.voice = NARASI_STATE.voice || null;
+	  utter.rate = NARASI_STATE.rate;
+	  utter.volume = NARASI_STATE.volume;
+	  utter.pitch = 1.0;
+	  utter.lang = NARASI_STATE.voice?.lang || 'id-ID';
+
+	  utter.onstart = () => {
+		NARASI_STATE.speaking = true;
+		// Tambah class narrating di slide aktif
+		const active = document.querySelector('.alur-slide.active');
+		if (active) active.classList.add('narrating');
+	  };
+
+	  utter.onend = () => {
+		NARASI_STATE.speaking = false;
+		const active = document.querySelector('.alur-slide.active');
+		if (active) active.classList.remove('narrating');
+
+		// Jika sync dengan auto-play: setelah narasi selesai, langsung ganti slide
+		if (NARASI_STATE.syncWithAutoplay && AUTOPLAY_STATE.active && NARASI_STATE.enabled) {
+		  // Timer auto-play sudah handle, tapi kita bisa percepat jika narasi lebih cepat
+		  // Biarkan timer auto-play tetap jadi kontrol utama
+		}
+	  };
+
+	  utter.onerror = (e) => {
+		NARASI_STATE.speaking = false;
+		const active = document.querySelector('.alur-slide.active');
+		if (active) active.classList.remove('narrating');
+		if (e.error !== 'interrupted' && e.error !== 'canceled') {
+		  console.warn('[Narasi] Error:', e.error);
+		}
+	  };
+
+	  NARASI_STATE.utterance = utter;
+	  window.speechSynthesis.speak(utter);
+	}
+
+	function stopNarasi() {
+	  if ('speechSynthesis' in window) {
+		window.speechSynthesis.cancel();
+	  }
+	  NARASI_STATE.speaking = false;
+	  document.querySelectorAll('.alur-slide.narrating').forEach(el => el.classList.remove('narrating'));
+	}
+
+	function setNarasiVoice(name) {
+	  const voices = window.speechSynthesis.getVoices();
+	  NARASI_STATE.voice = voices.find(v => v.name === name) || null;
+	  saveNarasiPrefs();
+	  if (NARASI_STATE.enabled) speakCurrentSlide();
+	}
+
+	function setNarasiRate(val) {
+	  NARASI_STATE.rate = parseFloat(val);
+	  document.getElementById('alur-rate-value').textContent = `${NARASI_STATE.rate.toFixed(1)}x`;
+	  saveNarasiPrefs();
+	  if (NARASI_STATE.enabled && NARASI_STATE.speaking) speakCurrentSlide();
+	}
+
+	function setNarasiVolume(val) {
+	  NARASI_STATE.volume = parseFloat(val);
+	  document.getElementById('alur-volume-value').textContent = `${Math.round(NARASI_STATE.volume * 100)}%`;
+	  saveNarasiPrefs();
+	  if (NARASI_STATE.enabled && NARASI_STATE.speaking) speakCurrentSlide();
+	}
+
+	function testNarasi() {
+	  if (!('speechSynthesis' in window)) return;
+	  window.speechSynthesis.cancel();
+	  const utter = new SpeechSynthesisUtterance('Tes narasi. Sirampog Hebat, Brebes Beres.');
+	  utter.voice = NARASI_STATE.voice;
+	  utter.rate = NARASI_STATE.rate;
+	  utter.volume = NARASI_STATE.volume;
+	  utter.lang = NARASI_STATE.voice?.lang || 'id-ID';
+	  window.speechSynthesis.speak(utter);
+	}
+
+	// Auto-sync: cek checkbox
+	document.addEventListener('DOMContentLoaded', () => {
+	  const sync = document.getElementById('alur-narasi-sync');
+	  if (sync) {
+		sync.addEventListener('change', () => {
+		  NARASI_STATE.syncWithAutoplay = sync.checked;
+		  saveNarasiPrefs();
+		});
 	  }
 	});
+
+// ============== HOOK NARASI KE NAVIGASI SLIDE ==============
+// Bungkus nextAlurSlide / prevAlurSlide / goToAlurSlide agar otomatis bacakan narasi
 
     // -------------------------------------------------------------------------
     // 6. RENDER KOMPONEN DINAMIS TAB 1 (ASPEK, KESIMPULAN, TIM VERVAL)
@@ -4183,6 +5062,13 @@ html.dark input[type="radio"]:checked + div .text-xs.font-bold {color: #93c5fd;}
 	  }
 	});
 	
+	document.addEventListener('fullscreenchange', () => {
+	  if (!document.fullscreenElement && AUTOPLAY_STATE.active) {
+		// Biarkan tetap jalan (opsional). Hapus blok ini jika ingin auto-play tetap aktif.
+		// stopAlurAutoplay();
+	  }
+	});
+	
 	let lightboxSlideshowInterval = null;
 
 	function toggleLightboxSlideshow() {
@@ -4220,6 +5106,7 @@ html.dark input[type="radio"]:checked + div .text-xs.font-bold {color: #93c5fd;}
 	  lightboxState.photos = [];
 	  lightboxState.currentIndex = 0;
 	}
+
 	function confirmLogout() {
 	  Swal.fire({
 		title: 'Keluar dari Aplikasi?',
