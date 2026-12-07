@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>E-Verval Musrenbang 2027 | Sistem Verifikasi & Pembobotan Prioritas</title>
-
+  <link rel="icon" type="image/svg+xml" href="https://kaligiri-maju.com/favicon.png">	
   <!-- Google Fonts: Plus Jakarta Sans & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -39,29 +39,20 @@
 
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
-
   <!-- SweetAlert2 -->
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-
   <!-- Leaflet.js untuk Peta Koordinat Lapangan -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-
   <!-- Chart.js untuk Visualisasi Pembobotan -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
   <!-- jsPDF & html2canvas untuk Cetak PDF Berita Acara -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
   <style>
-    body {
-      font-family: 'Inter', sans-serif;
-    }
-    h1, h2, h3, .font-display {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-    }
-    /* Custom Scrollbar */
+    body {font-family: 'Inter', sans-serif;}
+    h1, h2, h3, .font-display {font-family: 'Plus Jakarta Sans', sans-serif;}
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -76,18 +67,9 @@
     ::-webkit-scrollbar-thumb:hover {
       background: rgba(100, 116, 139, 0.8);
     }
-
-    /* Peta Leaflet z-index fix */
-    .leaflet-container {
-      z-index: 10 !important;
-      border-radius: 0.75rem;
-    }
-
-    /* Area Tanda Tangan */
-    .sig-pad-canvas {
-      touch-action: none;
-      cursor: crosshair;
-    }
+    
+    .leaflet-container {z-index: 10 !important;border-radius: 0.75rem;}
+    .sig-pad-canvas {touch-action: none;cursor: crosshair;}
 
     /* Print A4 Container (Tersembunyi di layar, dirender saat export PDF) */
     #pdf-render-wrapper {
@@ -129,182 +111,162 @@
 
 /* Warna card skoring saat terpilih lebih cerah */
 input[type="radio"]:checked + div .text-xs.font-bold,
-input[type="radio"]:checked ~ div .text-xs.font-bold {
-  color: #1e40af;
-}
-html.dark input[type="radio"]:checked + div .text-xs.font-bold {
-  color: #93c5fd;
-}
-/* Popup peta rekap */
-.custom-popup .leaflet-popup-content-wrapper {
-  border-radius: 10px;
-  padding: 0;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.15);
-}
-.custom-popup .leaflet-popup-content {
-  margin: 10px;
-  min-width: 260px;
-}
+input[type="radio"]:checked ~ div .text-xs.font-bold {color: #1e40af;}
+html.dark input[type="radio"]:checked + div .text-xs.font-bold {color: #93c5fd;}
+.custom-popup .leaflet-popup-content-wrapper {border-radius: 10px;padding: 0;box-shadow: 0 4px 20px rgba(0,0,0,0.15);}
+.custom-popup .leaflet-popup-content {margin: 10px;min-width: 260px;}
+
 /* ========== LIGHTBOX ZOOM FOTO ========== */
-#photo-lightbox {
-  animation: fadeIn 0.2s ease-out;
-}
-#photo-lightbox img {
-  animation: zoomIn 0.25s ease-out;
-  user-select: none;
-  -webkit-user-drag: none;
-}
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to   { opacity: 1; }
-}
-@keyframes zoomIn {
-  from { opacity: 0; transform: scale(0.92); }
-  to   { opacity: 1; transform: scale(1); }
-}
+#photo-lightbox {animation: fadeIn 0.2s ease-out;}
+#photo-lightbox img {animation: zoomIn 0.25s ease-out;user-select: none;-webkit-user-drag: none;}
+@keyframes fadeIn {from { opacity: 0; }to   { opacity: 1; }}
+@keyframes zoomIn {from { opacity: 0; transform: scale(0.92); }to   { opacity: 1; transform: scale(1); }}
+.photo-zoomable {cursor: zoom-in;transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;position: relative;}
+.photo-zoomable:hover {transform: scale(1.04);box-shadow: 0 4px 16px rgba(37, 99, 235, 0.4);filter: brightness(1.1);}
+.photo-zoomable::after {content: '🔍';position: absolute;top: 4px;right: 4px;font-size: 11px;background: rgba(0,0,0,0.6);color: #fff;padding: 1px 5px;border-radius: 4px;opacity: 0;transition: opacity 0.2s;pointer-events: none;}
+.photo-zoomable:hover::after {opacity: 1;}
 
-/* Thumbnail foto yang bisa diklik di popup & modal */
-.photo-zoomable {
-  cursor: zoom-in;
-  transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
-  position: relative;
+/* ========== SPLASH SLIDER ========== */
+#splash-screen {animation: splashIn 0.5s ease-out;transition: opacity 0.6s ease, visibility 0.6s ease;}
+#splash-screen.splash-hide {opacity: 0;visibility: hidden;pointer-events: none;}
+.splash-slide {transition: transform 0.6s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.6s ease;will-change: transform;}
+.splash-slide.slide-out-left {transform: translateX(-100%);opacity: 0;}
+.splash-slide.slide-in-right {transform: translateX(0) !important;opacity: 1;}
+.splash-logo {animation: splashLogoPop 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);}
+.splash-title, .splash-subtitle, .splash-slogan,
+.splash-wilayah, .splash-btn {opacity: 0;animation: splashFadeUp 0.6s ease-out forwards;}
+.splash-title    { animation-delay: 0.15s; }
+.splash-subtitle { animation-delay: 0.30s; }
+.splash-slogan   { animation-delay: 0.50s; }
+.splash-wilayah  { animation-delay: 0.70s; }
+.splash-btn      { animation-delay: 0.90s; }
+.splash-divider {animation: splashDividerGrow 0.6s ease-out forwards;animation-delay: 0.45s;opacity: 0;}
+.splash-slogan span {text-shadow: 0 4px 20px rgba(16, 185, 129, 0.35);}
+@keyframes pinShake {
+  0%, 100% { transform: translateX(0); }
+  20%      { transform: translateX(-10px); }
+  40%      { transform: translateX(10px); }
+  60%      { transform: translateX(-8px); }
+  80%      { transform: translateX(8px); }
 }
-.photo-zoomable:hover {
-  transform: scale(1.04);
-  box-shadow: 0 4px 16px rgba(37, 99, 235, 0.4);
-  filter: brightness(1.1);
-}
-.photo-zoomable::after {
-  content: '🔍';
-  position: absolute;
-  top: 4px;
-  right: 4px;
-  font-size: 11px;
-  background: rgba(0,0,0,0.6);
-  color: #fff;
-  padding: 1px 5px;
-  border-radius: 4px;
-  opacity: 0;
-  transition: opacity 0.2s;
-  pointer-events: none;
-}
-.photo-zoomable:hover::after {
-  opacity: 1;
-}
-/* ========== SPLASH SCREEN ========== */
-#splash-screen {
-  animation: splashIn 0.5s ease-out;
-  transition: opacity 0.6s ease, visibility 0.6s ease;
-}
-#splash-screen.splash-hide {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-}
-
-.splash-logo {
-  animation: splashLogoPop 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.splash-title,
-.splash-subtitle,
-.splash-slogan,
-.splash-wilayah,
-.splash-loading {
-  opacity: 0;
-  animation: splashFadeUp 0.6s ease-out forwards;
-}
-.splash-title     { animation-delay: 0.15s; }
-.splash-subtitle  { animation-delay: 0.30s; }
-.splash-divider   { animation-delay: 0.45s; transform-origin: center; }
-.splash-slogan    { animation-delay: 0.55s; }
-.splash-wilayah   { animation-delay: 0.75s; }
-.splash-loading   { animation-delay: 0.95s; }
-
-.splash-divider {
-  animation: splashDividerGrow 0.6s ease-out forwards;
-  animation-delay: 0.45s;
-  opacity: 0;
+.pin-shake {
+  animation: pinShake 0.5s ease-in-out;
 }
 
 @keyframes splashIn {
   from { opacity: 0; }
   to   { opacity: 1; }
 }
-
 @keyframes splashLogoPop {
   0%   { transform: scale(0) rotate(-15deg); opacity: 0; }
   60%  { transform: scale(1.1) rotate(5deg); opacity: 1; }
   100% { transform: scale(1) rotate(0deg); opacity: 1; }
 }
-
 @keyframes splashFadeUp {
   from { opacity: 0; transform: translateY(20px); }
   to   { opacity: 1; transform: translateY(0); }
 }
-
 @keyframes splashDividerGrow {
   from { opacity: 0; width: 0; }
   to   { opacity: 1; width: 6rem; }
 }
-
-/* Slogan sedikit glow */
-.splash-slogan span {
-  text-shadow: 0 4px 20px rgba(16, 185, 129, 0.35);
-}
-</style>
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 min-h-screen flex flex-col">
 
 <!-- SPLASH SCREEN -->
-<div id="splash-screen" class="fixed inset-0 z-[99999] flex items-center justify-center bg-gradient-to-br from-gov-900 via-gov-800 to-emerald-800 overflow-hidden">
-  <!-- Ornamen background -->
-  <div class="absolute inset-0 opacity-10 pointer-events-none">
-    <div class="absolute -top-20 -left-20 w-96 h-96 rounded-full bg-white blur-3xl"></div>
-    <div class="absolute -bottom-32 -right-20 w-[30rem] h-[30rem] rounded-full bg-emerald-300 blur-3xl"></div>
+<div id="splash-screen" class="fixed inset-0 z-[99999] bg-gradient-to-br from-gov-900 via-gov-800 to-emerald-800 overflow-hidden">
+  <div id="splash-slide-1" class="splash-slide absolute inset-0 flex items-center justify-center px-6">
+    <div class="absolute inset-0 opacity-10 pointer-events-none">
+      <div class="absolute -top-20 -left-20 w-96 h-96 rounded-full bg-white blur-3xl"></div>
+      <div class="absolute -bottom-32 -right-20 w-[30rem] h-[30rem] rounded-full bg-emerald-300 blur-3xl"></div>
+    </div>
+
+    <div class="relative z-10 text-center max-w-lg">
+      <div class="splash-logo mx-auto w-24 h-24 rounded-3xl bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center shadow-2xl mb-6">
+        <!--<i data-lucide="clipboard-check" class="w-12 h-12 text-white"></i>-->
+		<img src="https://kaligiri-maju.com/favicon.png" alt="Logo Brebes"  style="width:121px;height:auto;border-radius:41%;" >
+      </div>
+
+      <h1 class="splash-title text-2xl sm:text-3xl font-extrabold tracking-tight text-white font-display">
+        E-VERVAL <span class="text-emerald-300">MUSRENBANG 2027</span>
+      </h1>
+      <p class="splash-subtitle text-sm sm:text-base text-blue-100 mt-2">
+        Sistem Verifikasi & Pembobotan Prioritas Musrenbang
+      </p>
+
+      <div class="splash-divider mx-auto my-6 h-1 w-24 rounded-full bg-emerald-400"></div>
+
+      <div class="splash-slogan">
+        <p class="text-2xl sm:text-4xl font-extrabold text-white tracking-wide leading-tight drop-shadow-lg">
+          <span class="inline-block">Sirampog</span>
+          <span class="inline-block text-emerald-300">Hebat</span>
+        </p>
+        <p class="text-2xl sm:text-4xl font-extrabold text-white tracking-wide leading-tight drop-shadow-lg mt-1">
+          <span class="inline-block">Brebes</span>
+          <span class="inline-block text-amber-300">Beres</span>
+        </p>
+      </div>
+
+      <p class="splash-wilayah text-xs sm:text-sm text-blue-200 mt-5 tracking-widest uppercase">
+        Kecamatan Sirampog &bull; Kabupaten Brebes
+      </p>
+
+      <button type="button" onclick="goToSlide2()"
+        class="splash-btn mt-8 inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white text-gov-800 hover:bg-emerald-50 font-bold text-sm shadow-lg transition-all hover:scale-105">
+        <i data-lucide="arrow-right-circle" class="w-4 h-4"></i>
+        Masuk Aplikasi
+      </button>
+    </div>
   </div>
 
-  <!-- Konten -->
-  <div class="relative z-10 text-center px-6">
-    <!-- Logo animasi -->
-    <div class="splash-logo mx-auto w-24 h-24 rounded-3xl bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center shadow-2xl mb-6">
-      <i data-lucide="clipboard-check" class="w-12 h-12 text-white"></i>
-    </div>
+  <!-- SLIDE 2: INPUT PIN -->
+  <div id="splash-slide-2" class="splash-slide absolute inset-0 flex items-center justify-center px-6 translate-x-full">
+    <div class="relative z-10 w-full max-w-md">
+      <div class="bg-white/10 backdrop-blur-xl rounded-3xl border border-white/25 shadow-2xl p-6 sm:p-8 text-center">
+        <div class="mx-auto w-16 h-16 rounded-2xl bg-emerald-500/25 border border-emerald-400/40 flex items-center justify-center mb-4">
+          <i data-lucide="lock-keyhole" class="w-8 h-8 text-emerald-300"></i>
+        </div>
 
-    <!-- Nama aplikasi -->
-    <h1 class="splash-title text-3xl sm:text-4xl font-extrabold tracking-tight text-white font-display">
-      VERVAL <span class="text-emerald-300">MUSRENBANG 2027</span>
-    </h1>
-    <p class="splash-subtitle text-sm sm:text-base text-blue-100 mt-2">
-      Sistem Verifikasi & Pembobotan Prioritas Musrenbang
-    </p>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-white font-display">
+          Tim Verval Musrenbang
+        </h2>
+        <p class="text-xs sm:text-sm text-blue-200 mt-1.5 mb-6">
+          Masukkan PIN<br>
+          <span class="text-blue-300">Untuk Masuk ke Dashboard</span>
+        </p>
 
-    <!-- Garis pemisah -->
-    <div class="splash-divider mx-auto my-6 h-1 w-24 rounded-full bg-emerald-400"></div>
+        <form onsubmit="verifyPIN(event)" class="space-y-4">
+          <div class="relative">
+            <input type="password" id="splash-pin-input" inputmode="numeric" pattern="[0-9]*" maxlength="6"
+              autocomplete="off" placeholder="••••••"
+              class="w-full text-center text-2xl tracking-[0.6em] font-mono font-bold px-4 py-4 rounded-xl bg-white/15 border-2 border-white/30 focus:border-emerald-400 focus:bg-white/20 text-white placeholder-white/40 outline-none transition" />
+            <button type="button" onclick="togglePINVisibility()" title="Tampilkan/Sembunyikan PIN"
+              class="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 rounded-lg hover:bg-white/10 text-white/70">
+              <i id="pin-eye-icon" data-lucide="eye" class="w-4 h-4"></i>
+            </button>
+          </div>
 
-    <!-- SLOGAN UTAMA -->
-    <div class="splash-slogan">
-      <p class="text-2xl sm:text-4xl font-extrabold text-white tracking-wide leading-tight drop-shadow-lg">
-        <span class="inline-block">Sirampog</span>
-        <span class="inline-block text-emerald-300">Hebat</span>
+          <p id="splash-pin-error" class="hidden text-xs font-semibold text-rose-300 bg-rose-500/20 border border-rose-400/40 rounded-lg py-2 px-3"></p>
+
+          <button type="submit" id="splash-pin-submit"
+            class="w-full inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 text-white font-bold text-sm shadow-lg shadow-emerald-500/30 transition-all">
+            <i data-lucide="unlock" class="w-4 h-4"></i>
+            Buka Aplikasi
+          </button>
+        </form>
+
+        <button type="button" onclick="goToSlide1()"
+          class="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-blue-200 hover:text-white transition">
+          <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+          Kembali
+        </button>
+      </div>
+
+      <p class="text-center text-[10px] text-blue-300/70 mt-4">
+        <i data-lucide="info" class="w-3 h-3 inline"></i>
+        Lupa PIN? Hubungi Koordinator Kecamatan Sirampog
       </p>
-      <p class="text-2xl sm:text-4xl font-extrabold text-white tracking-wide leading-tight drop-shadow-lg mt-1">
-        <span class="inline-block">Brebes</span>
-        <span class="inline-block text-amber-300">Beres</span>
-      </p>
-    </div>
-
-    <!-- Wilayah -->
-    <p class="splash-wilayah text-xs sm:text-sm text-blue-200 mt-5 tracking-widest uppercase">
-      Kecamatan Sirampog &bull; Kabupaten Brebes
-    </p>
-
-    <!-- Loading dots -->
-    <div class="splash-loading mt-8 flex items-center justify-center gap-1.5">
-      <span class="w-2 h-2 rounded-full bg-white animate-bounce" style="animation-delay: 0s;"></span>
-      <span class="w-2 h-2 rounded-full bg-emerald-300 animate-bounce" style="animation-delay: 0.15s;"></span>
-      <span class="w-2 h-2 rounded-full bg-amber-300 animate-bounce" style="animation-delay: 0.3s;"></span>
     </div>
   </div>
 </div>
@@ -313,7 +275,6 @@ html.dark input[type="radio"]:checked + div .text-xs.font-bold {
   <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16">
-        <!-- Brand / Logo -->
         <div class="flex items-center gap-3">
           <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gov-600 to-emerald-600 flex items-center justify-center text-white shadow-md shadow-gov-500/20">
             <i data-lucide="clipboard-check" class="w-6 h-6"></i>
@@ -333,25 +294,27 @@ html.dark input[type="radio"]:checked + div .text-xs.font-bold {
           </div>
         </div>
 
-        <!-- Quick Actions -->
         <div class="flex items-center gap-2">
           <button onclick="loadSampleData()" title="Isi otomatis dengan contoh usulan lapangan"
             class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
             <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-500"></i>
             Muat Contoh
           </button>
-
           <button onclick="confirmResetForm()" title="Kosongkan formulir untuk input baru"
             class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/50 dark:hover:bg-rose-900/60 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-800/50 transition">
             <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
             <span class="hidden sm:inline">Reset Form</span>
           </button>
-
           <button id="theme-toggle" onclick="toggleTheme()" aria-label="Ubah Tema"
             class="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition">
             <i id="theme-icon-sun" data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
             <i id="theme-icon-moon" data-lucide="moon" class="w-4 h-4 block dark:hidden text-slate-700"></i>
           </button>
+		 
+		  <button onclick="confirmLogout()" title="Keluar / Ganti User"
+			  class="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition">
+			  <i data-lucide="log-out" class="w-4 h-4"></i>
+		  </button>
         </div>
       </div>
     </div>
@@ -365,7 +328,6 @@ html.dark input[type="radio"]:checked + div .text-xs.font-bold {
             <span class="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center text-[11px] font-bold">1</span>
             <span>Form Verval Lapangan</span>
           </button>
-
           <button onclick="switchTab('tab-scoring')" id="btn-tab-scoring"
             class="tab-btn flex-1 sm:flex-none flex items-center justify-center sm:justify-start gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800">
             <span class="w-5 h-5 rounded-full bg-slate-200 dark:bg-slate-700 flex items-center justify-center text-[11px] font-bold">2</span>
@@ -374,7 +336,6 @@ html.dark input[type="radio"]:checked + div .text-xs.font-bold {
               0.0
             </span>
           </button>
-
           <button onclick="switchTab('tab-rekap')" id="btn-tab-rekap"
             class="tab-btn flex-1 sm:flex-none flex items-center justify-center sm:justify-start gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800">
             <span class="w-5 h-5 rounded-full bg-slate-200 dark:bg-slate-700 flex items-center justify-center text-[11px] font-bold">3</span>
@@ -416,7 +377,6 @@ html.dark input[type="radio"]:checked + div .text-xs.font-bold {
     <!-- ===================================================================== -->
     <section id="tab-verval" class="tab-content space-y-6">
 
-      <!-- Header Banner Form -->
       <div class="bg-gradient-to-r from-gov-800 via-gov-700 to-emerald-800 rounded-2xl p-5 sm:p-6 text-white shadow-lg relative overflow-hidden">
         <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
@@ -452,7 +412,6 @@ html.dark input[type="radio"]:checked + div .text-xs.font-bold {
         </div>
 
         <div class="p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <!-- Kolom Kiri: Input Teks -->
           <div class="lg:col-span-7 space-y-4">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
@@ -507,7 +466,6 @@ html.dark input[type="radio"]:checked + div .text-xs.font-bold {
                 class="form-input w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3.5 py-2.5 text-sm font-medium focus:ring-2 focus:ring-gov-500 focus:border-gov-500 outline-none transition" />
             </div>
 
-            <!-- Jenis Usulan -->
             <div>
               <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-2">
                 Jenis Usulan <span class="text-rose-500">*</span>
@@ -580,7 +538,6 @@ html.dark input[type="radio"]:checked + div .text-xs.font-bold {
             </div>
           </div>
 
-          <!-- Kolom Kanan: Koordinat & Peta Interaktif -->
           <div class="lg:col-span-5 flex flex-col justify-between bg-slate-50 dark:bg-slate-800/50 rounded-xl p-4 border border-slate-200 dark:border-slate-700/80">
             <div>
               <div class="flex items-center justify-between mb-2">
@@ -609,7 +566,6 @@ html.dark input[type="radio"]:checked + div .text-xs.font-bold {
               </div>
             </div>
 
-            <!-- Peta Leaflet -->
             <div class="relative w-full h-56 rounded-xl overflow-hidden border border-slate-300 dark:border-slate-700">
               <div id="map" class="w-full h-full"></div>
             </div>
@@ -650,7 +606,7 @@ html.dark input[type="radio"]:checked + div .text-xs.font-bold {
               </tr>
             </thead>
             <tbody id="verval-aspects-tbody" class="divide-y divide-slate-200 dark:divide-slate-800 text-sm">
-              <!-- Di-render otomatis oleh JS -->
+
             </tbody>
           </table>
         </div>
@@ -658,7 +614,7 @@ html.dark input[type="radio"]:checked + div .text-xs.font-bold {
 
       <!-- BAGIAN C & D: PENERIMA MANFAAT & PERKIRAAN ANGGARAN -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <!-- Bagian C: Data Penerima Manfaat & Dokumentasi -->
+	  
         <div class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
           <div class="px-5 py-4 bg-slate-50/80 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-800 flex items-center gap-2.5">
             <div class="w-8 h-8 rounded-lg bg-gov-100 dark:bg-gov-900/60 text-gov-600 dark:text-blue-400 flex items-center justify-center font-bold text-sm">
@@ -686,7 +642,6 @@ html.dark input[type="radio"]:checked + div .text-xs.font-bold {
                 </label>
                 <input type="text" id="f_kelompok_rentan" placeholder="Contoh: 24 Lansia, 3 Disabilitas, 42 Gakin"
                   class="form-input w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-gov-500 outline-none transition" />
-                <!-- Tag Cepat -->
                 <div class="flex flex-wrap gap-1.5 mt-1.5">
                   <button type="button" onclick="appendRentan('Lansia')" class="text-[10px] px-2 py-0.5 rounded-md bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300">+ Lansia</button>
                   <button type="button" onclick="appendRentan('Disabilitas')" class="text-[10px] px-2 py-0.5 rounded-md bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300">+ Disabilitas</button>
@@ -704,7 +659,6 @@ html.dark input[type="radio"]:checked + div .text-xs.font-bold {
                 class="form-input w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-gov-500 outline-none transition"></textarea>
             </div>
 
-            <!-- Upload Multi-Foto Dokumentasi Lapangan Terkompresi (Minimal 3 Foto) -->
             <div class="pt-2 border-t border-slate-200 dark:border-slate-800">
               <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
                 <label class="text-xs font-bold text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
@@ -729,16 +683,13 @@ html.dark input[type="radio"]:checked + div .text-xs.font-bold {
               <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1.5">
                 Otomatis dikompresi (maks. 1024px, JPEG 72%) agar hemat kuota & memori. Unggah min. 3 sudut pandang berbeda (0%, titik lokasi, dan akses/lingkungan). Maksimal 6 foto.
               </p>
-
-              <!-- Grid Preview Multi-Foto -->
-              <div id="multi-photo-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-3">
-                <!-- Di-render otomatis oleh JS -->
-              </div>
-            </div>
+			  
+              <div id="multi-photo-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-3"></div>
+            
+			</div>
           </div>
         </div>
 
-        <!-- Bagian D: Perkiraan Kebutuhan Anggaran -->
         <div class="lg:col-span-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden flex flex-col justify-between">
           <div>
             <div class="px-5 py-4 bg-slate-50/80 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-800 flex items-center gap-2.5">
@@ -815,7 +766,6 @@ html.dark input[type="radio"]:checked + div .text-xs.font-bold {
             </div>
           </div>
 
-          <!-- Toggle Mode Otomatis vs Manual -->
           <div class="flex items-center gap-2 bg-slate-200/70 dark:bg-slate-800 p-1 rounded-xl">
             <button type="button" id="btn-mode-auto" onclick="setConclusionMode(true)"
               class="px-3 py-1.5 rounded-lg text-xs font-bold bg-gov-600 text-white shadow-sm transition flex items-center gap-1.5">
@@ -829,7 +779,6 @@ html.dark input[type="radio"]:checked + div .text-xs.font-bold {
         </div>
 
         <div class="p-5 sm:p-6 space-y-5">
-          <!-- Kotak Analisis Rule Engine Real-time -->
           <div id="auto-verval-analysis-box" class="rounded-xl border border-blue-200 dark:border-blue-800/70 bg-blue-50/70 dark:bg-blue-950/30 p-4">
             <div class="flex items-start gap-3">
               <div class="w-8 h-8 rounded-lg bg-gov-600 text-white flex items-center justify-center shrink-0 mt-0.5">
@@ -847,16 +796,12 @@ html.dark input[type="radio"]:checked + div .text-xs.font-bold {
                 <p id="auto-rec-reason" class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 mt-1 leading-relaxed">
                   Mengevaluasi kelengkapan data lapangan...
                 </p>
-                <div id="auto-rec-checklist" class="flex flex-wrap gap-2 mt-2.5">
-                  <!-- Pill indikator parameter evaluasi -->
-                </div>
+                <div id="auto-rec-checklist" class="flex flex-wrap gap-2 mt-2.5"></div>
               </div>
             </div>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3" id="kesimpulan-cards-container">
-            <!-- Di-render otomatis oleh JS -->
-          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3" id="kesimpulan-cards-container"></div>
 
           <div>
             <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
@@ -900,7 +845,7 @@ html.dark input[type="radio"]:checked + div .text-xs.font-bold {
               </tr>
             </thead>
             <tbody id="tim-verval-tbody" class="divide-y divide-slate-200 dark:divide-slate-800 text-sm">
-              <!-- Di-render otomatis oleh JS (default 5 baris) -->
+              
             </tbody>
           </table>
         </div>
@@ -926,8 +871,6 @@ html.dark input[type="radio"]:checked + div .text-xs.font-bold {
     <!-- TAB 2: KALKULATOR PEMBOBOTAN PENENTUAN PRIORITAS USULAN (DO)          -->
     <!-- ===================================================================== -->
     <section id="tab-scoring" class="tab-content hidden space-y-6">
-
-      <!-- Banner Info -->
       <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-900/50 text-emerald-800 dark:text-emerald-300 text-xs font-bold mb-2">
@@ -941,7 +884,6 @@ html.dark input[type="radio"]:checked + div .text-xs.font-bold {
           </p>
         </div>
 
-        <!-- Ringkasan Identitas Usulan yang sedang dinilai -->
         <div class="bg-slate-50 dark:bg-slate-800/70 rounded-xl p-3.5 border border-slate-200 dark:border-slate-700 max-w-sm w-full">
           <div class="text-[11px] uppercase tracking-wider font-semibold text-slate-400">Usulan Sedang Dinilai:</div>
           <div id="scoring-usulan-title" class="text-sm font-bold text-slate-800 dark:text-white truncate mt-0.5">
@@ -956,22 +898,16 @@ html.dark input[type="radio"]:checked + div .text-xs.font-bold {
         </div>
       </div>
 
-      <!-- Layout 2 Kolom: Kiri 6 Kriteria DO, Kanan Sticky Score Dashboard -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
-        <!-- Kolom Kiri: 6 Kriteria Pembobotan -->
-        <div class="lg:col-span-8 space-y-4" id="do-criteria-container">
-          <!-- Di-render otomatis oleh JS -->
-        </div>
+        <div class="lg:col-span-8 space-y-4" id="do-criteria-container"></div>
 
-        <!-- Kolom Kanan: Panel Hasil Real-time & Grafik -->
         <div class="lg:col-span-4 lg:sticky lg:top-32 space-y-4">
           <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-md">
             <h3 class="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">
               Hasil Akhir Pembobotan
             </h3>
 
-            <!-- Score Card -->
             <div class="rounded-2xl bg-gradient-to-br from-slate-900 via-gov-900 to-slate-800 p-5 text-white text-center relative overflow-hidden">
               <div class="text-xs font-medium text-blue-200 uppercase tracking-widest">Total Skor Prioritas</div>
               <div class="my-2 flex items-baseline justify-center gap-1">
@@ -983,12 +919,8 @@ html.dark input[type="radio"]:checked + div .text-xs.font-bold {
               </div>
             </div>
 
-            <!-- Rincian Per Kriteria Mini Bar -->
-            <div class="mt-4 space-y-2" id="score-breakdown-mini">
-              <!-- Di-render oleh JS -->
-            </div>
+            <div class="mt-4 space-y-2" id="score-breakdown-mini"></div>
 
-            <!-- Radar Chart -->
             <div class="mt-5 pt-4 border-t border-slate-200 dark:border-slate-800">
               <div class="text-xs font-semibold text-slate-600 dark:text-slate-300 mb-2 text-center">
                 Profil Keseimbangan Kriteria
@@ -998,7 +930,6 @@ html.dark input[type="radio"]:checked + div .text-xs.font-bold {
               </div>
             </div>
 
-            <!-- Tombol Simpan & Cetak -->
             <div class="mt-5 space-y-2.5">
               <button type="button" onclick="saveCurrentProposal(true)"
                 class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-lg shadow-emerald-600/20 transition">
@@ -1131,7 +1062,6 @@ html.dark input[type="radio"]:checked + div .text-xs.font-bold {
               </tr>
             </thead>
             <tbody id="rekap-tbody" class="divide-y divide-slate-200 dark:divide-slate-800 text-sm">
-              <!-- Di-render oleh JS -->
             </tbody>
           </table>
         </div>
@@ -1179,36 +1109,25 @@ html.dark input[type="radio"]:checked + div .text-xs.font-bold {
 
 <!-- LIGHTBOX ZOOM FOTO (untuk forum / presentasi) -->
 <div id="photo-lightbox" class="fixed inset-0 z-[9999] hidden bg-slate-950/95 backdrop-blur-md flex items-center justify-center p-4">
-  <!-- Tombol Close -->
   <button onclick="closeLightbox()" 
     class="absolute top-4 right-4 z-10 w-11 h-11 rounded-full bg-white/10 hover:bg-white/25 text-white flex items-center justify-center transition backdrop-blur-sm border border-white/20">
     <i data-lucide="x" class="w-6 h-6"></i>
   </button>
-
-	<!-- Tambahkan di dalam div caption, sebelum tombol download -->
-	<button onclick="toggleLightboxSlideshow()" id="lightbox-slideshow-btn"
+  <button onclick="toggleLightboxSlideshow()" id="lightbox-slideshow-btn"
 	  class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-blue-600 hover:bg-blue-700 text-white font-semibold transition">
 	  <i data-lucide="play" class="w-3 h-3"></i> <span>Slideshow</span>
-	</button>
-
-  <!-- Tombol Prev -->
+  </button>
   <button onclick="lightboxPrev()" id="lightbox-prev"
     class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-10 w-12 h-12 rounded-full bg-white/10 hover:bg-white/25 text-white flex items-center justify-center transition backdrop-blur-sm border border-white/20">
     <i data-lucide="chevron-left" class="w-7 h-7"></i>
   </button>
-
-  <!-- Tombol Next -->
   <button onclick="lightboxNext()" id="lightbox-next"
     class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-10 w-12 h-12 rounded-full bg-white/10 hover:bg-white/25 text-white flex items-center justify-center transition backdrop-blur-sm border border-white/20">
     <i data-lucide="chevron-right" class="w-7 h-7"></i>
   </button>
-
-  <!-- Konten Gambar -->
   <div class="flex flex-col items-center justify-center max-w-full max-h-full">
     <img id="lightbox-img" src="" alt="Foto Lapangan" 
       class="max-w-[92vw] max-h-[78vh] object-contain rounded-xl shadow-2xl ring-2 ring-white/20" />
-    
-    <!-- Caption & Counter -->
     <div class="mt-4 text-center text-white max-w-3xl px-4">
       <p id="lightbox-caption" class="text-sm sm:text-base font-semibold"></p>
       <div class="flex items-center justify-center gap-3 mt-2 text-xs text-slate-300">
@@ -1240,9 +1159,6 @@ html.dark input[type="radio"]:checked + div .text-xs.font-bold {
     </div>
   </footer>
 
-  <!-- ===================================================================== -->
-  <!-- JAVASCRIPT LOGIC                                                      -->
-  <!-- ===================================================================== -->
   <script>
   
 	// ================== KONFIGURASI GOOGLE SHEET ==================
@@ -1382,13 +1298,12 @@ html.dark input[type="radio"]:checked + div .text-xs.font-bold {
     const STORAGE_REKAP_KEY = 'everval_2027_sirampog_proposals';
 
     let currentEditId = null;
-    let uploadedPhotos = []; // Array of { id, dataUrl, caption, originalKB, compressedKB }
+    let uploadedPhotos = []; 
     let isAutoConclusionMode = true;
     let timVervalList = [];
     let scoresState = { k1: 4, k2: 3, k3: 3, k4: 4, k5: 3, k6: 3 };
     let savedProposals = [];
 
-    // Peta Leaflet & Chart.js instances
     let mapInstance = null;
     let markerInstance = null;
     let radarChartInstance = null;
@@ -1396,7 +1311,6 @@ html.dark input[type="radio"]:checked + div .text-xs.font-bold {
 	let mapRekapInstance = null;
 	let rekapMarkersLayer = null;
 
-    // Signature Pad State
     let activeSigRowIndex = null;
     let sigCanvas, sigCtx, isDrawingSig = false;
 
@@ -1404,7 +1318,8 @@ html.dark input[type="radio"]:checked + div .text-xs.font-bold {
     // 3. INISIALISASI SAAT HALAMAN DIMUAT
     // -------------------------------------------------------------------------
     document.addEventListener('DOMContentLoaded', () => {
-      initTheme();
+      initSplashScreen();
+	  initTheme();
       renderVervalAspectsTable();
       renderKesimpulanCards();
       renderDOCriteriaCards();
@@ -1414,15 +1329,11 @@ html.dark input[type="radio"]:checked + div .text-xs.font-bold {
       initRadarChart();
       initSignaturePad();
       renderMultiPhotoGrid();
-
-      // Load saved proposals & draft
       loadSavedProposalsFromStorage();
       loadDraftFromStorage();
 
-      // Pastikan Kecamatan selalu Sirampog
       document.getElementById('f_kecamatan').value = 'Sirampog';
 
-      // Attach auto-save & auto-evaluate listeners
       document.querySelectorAll('.form-input, .form-radio-input').forEach(el => {
         el.addEventListener('input', handleFormChange);
         el.addEventListener('change', handleFormChange);
@@ -1431,26 +1342,8 @@ html.dark input[type="radio"]:checked + div .text-xs.font-bold {
       evaluateAutoConclusion();
       updateAllCalculations();
       lucide.createIcons();
+	  
     });
-	
-	   // ========== SPLASH SCREEN LOGIC ==========
-      // Sembunyikan splash setelah 2.8 detik (atau klik)
-      const splashEl = document.getElementById('splash-screen');
-      const hideSplash = () => {
-        if (!splashEl || splashEl.classList.contains('splash-hide')) return;
-        splashEl.classList.add('splash-hide');
-        // Hapus dari DOM setelah animasi selesai agar tidak ganggu
-        setTimeout(() => {
-          if (splashEl && splashEl.parentNode) splashEl.remove();
-        }, 700);
-      };
-      // Auto-hide setelah 2.8 detik
-      setTimeout(hideSplash, 2800);
-      // Klik atau ketuk untuk skip
-      splashEl?.addEventListener('click', hideSplash);
-      splashEl?.addEventListener('touchstart', hideSplash, { passive: true });
-      // Tekan tombol apa saja untuk skip
-      document.addEventListener('keydown', hideSplash, { once: true });
 
     // -------------------------------------------------------------------------
     // 4. TEMA DARK / LIGHT MODE
@@ -1472,6 +1365,123 @@ html.dark input[type="radio"]:checked + div .text-xs.font-bold {
         updateRadarChartTheme();
       }
     }
+	
+	// ============== SPLASH SLIDER ==============
+	const SPLASH_PIN = "522721";
+	const SPLASH_PIN_HINT = "Brebes Beres Sirampog Hebat"; // hint yang muncul kalau salah
+	function initSplashScreen() {
+	  const alreadyLoggedIn = sessionStorage.getItem('everval_logged_in') === 'true';
+	  if (alreadyLoggedIn) {
+		const splash = document.getElementById('splash-screen');
+		if (splash) splash.remove();
+		return;
+	  }
+	  setTimeout(() => {
+		const pinInput = document.getElementById('splash-pin-input');
+		if (pinInput) pinInput.focus();
+	  }, 4000);
+	}
+
+	function goToSlide2() {
+	  const slide1 = document.getElementById('splash-slide-1');
+	  const slide2 = document.getElementById('splash-slide-2');
+	  if (!slide1 || !slide2) return;
+	  slide1.classList.add('slide-out-left');
+	  slide2.classList.add('slide-in-right');
+	  setTimeout(() => {
+		const pinInput = document.getElementById('splash-pin-input');
+		if (pinInput) pinInput.focus();
+	  }, 650);
+	}
+
+	function goToSlide1() {
+	  const slide1 = document.getElementById('splash-slide-1');
+	  const slide2 = document.getElementById('splash-slide-2');
+	  if (!slide1 || !slide2) return;
+	  slide1.classList.remove('slide-out-left');
+	  slide2.classList.remove('slide-in-right');
+	  const pinInput = document.getElementById('splash-pin-input');
+	  if (pinInput) pinInput.value = '';
+	  hidePINError();
+	}
+
+	function togglePINVisibility() {
+	  const input = document.getElementById('splash-pin-input');
+	  const icon = document.getElementById('pin-eye-icon');
+	  if (!input || !icon) return;
+	  if (input.type === 'password') {
+		input.type = 'text';
+		icon.setAttribute('data-lucide', 'eye-off');
+	  } else {
+		input.type = 'password';
+		icon.setAttribute('data-lucide', 'eye');
+	  }
+	  lucide.createIcons();
+	}
+
+	function showPINError(msg) {
+	  const el = document.getElementById('splash-pin-error');
+	  if (!el) return;
+	  el.textContent = msg;
+	  el.classList.remove('hidden');
+	  const wrap = document.getElementById('splash-pin-input')?.parentElement;
+	  if (wrap) {
+		wrap.classList.add('pin-shake');
+		setTimeout(() => wrap.classList.remove('pin-shake'), 550);
+	  }
+	}
+
+	function hidePINError() {
+	  const el = document.getElementById('splash-pin-error');
+	  if (el) el.classList.add('hidden');
+	}
+
+	function verifyPIN(event) {
+	  event.preventDefault();
+	  const input = document.getElementById('splash-pin-input');
+	  if (!input) return;
+	  const entered = String(input.value || '').trim();
+	  if (!entered) {
+		showPINError('Silakan masukkan PIN terlebih dahulu.');
+		return;
+	  }
+	  if (entered === SPLASH_PIN) {
+		hidePINError();
+		sessionStorage.setItem('everval_logged_in', 'true');
+		closeSplashWithSuccess();
+	  } else {
+		showPINError(`PIN salah. Hint: ${SPLASH_PIN_HINT}`);
+		input.value = '';
+		input.focus();
+	  }
+	}
+
+	function closeSplashWithSuccess() {
+	  const splash = document.getElementById('splash-screen');
+	  if (!splash) return;
+	  splash.innerHTML = `
+		<div class="absolute inset-0 flex items-center justify-center px-6">
+		  <div class="text-center">
+			<div class="mx-auto w-20 h-20 rounded-full bg-emerald-500/30 border-2 border-emerald-400 flex items-center justify-center mb-4 animate-pulse">
+			  <i data-lucide="check" class="w-10 h-10 text-emerald-300"></i>
+			</div>
+			<h2 class="text-2xl font-extrabold text-white font-display">Akses Diberikan</h2>
+			<p class="text-sm text-blue-200 mt-1.5">Selamat datang, Tim Verval Sirampog</p>
+		  </div>
+		</div>
+	  `;
+	  lucide.createIcons();
+
+	  setTimeout(() => {
+		splash.classList.add('splash-hide');
+		setTimeout(() => splash.remove(), 700);
+	  }, 900);
+	}
+
+	function logoutSplash() {
+	  sessionStorage.removeItem('everval_logged_in');
+	  location.reload();
+	}
 
     // -------------------------------------------------------------------------
     // 5. NAVIGASI TAB
@@ -1633,7 +1643,6 @@ html.dark input[type="radio"]:checked + div .text-xs.font-bold {
       let recommendedCode = "V1";
       let reasonText = "";
 
-      // Hierarki Evaluasi V1 - V5
       if (asp[1] === "Tidak") {
         recommendedCode = "V4";
         reasonText = "Aspek 1 (Kewenangan) bernilai TIDAK. Permasalahan/usulan bukan merupakan kewenangan Pemerintah Kabupaten Brebes / OPD terkait (kewenangan Desa/Provinsi/Pusat).";
@@ -1650,7 +1659,6 @@ html.dark input[type="radio"]:checked + div .text-xs.font-bold {
         if (asp[6] === "Tidak") kendala.push("Belum memungkinkan dilaksanakan pada TA 2028");
         reasonText = `Permasalahan benar dan sesuai kewenangan, namun ${kendala.join(" dan ")}, sehingga berstatus VALID TETAPI BELUM SIAP.`;
       } else {
-        // Cek syarat kelengkapan teknis, volume, penerima manfaat, dan minimal 3 foto
         const minorIssues = [];
         if (asp[4] === "Tidak") minorIssues.push("Standar teknis belum terpenuhi");
         if (asp[7] === "Tidak") minorIssues.push("Kebutuhan volume penanganan perlu penyesuaian");
@@ -1666,7 +1674,6 @@ html.dark input[type="radio"]:checked + div .text-xs.font-bold {
         }
       }
 
-      // Update UI Panel Analisis
       const optObj = KESIMPULAN_OPTIONS.find(o => o.code === recommendedCode) || KESIMPULAN_OPTIONS[0];
       document.getElementById('auto-rec-code').textContent = optObj.label;
       document.getElementById('auto-rec-reason').textContent = reasonText;
@@ -1684,7 +1691,6 @@ html.dark input[type="radio"]:checked + div .text-xs.font-bold {
         </span>
       `;
 
-      // Jika mode otomatis aktif, langsung pilih radio button kesimpulan
       if (isAutoConclusionMode) {
         const targetRadio = document.querySelector(`input[name="f_kesimpulan"][value="${recommendedCode}"]`);
         if (targetRadio) targetRadio.checked = true;
@@ -1697,7 +1703,6 @@ html.dark input[type="radio"]:checked + div .text-xs.font-bold {
     // 8. PETA LEAFLET.JS & GEOLOCATION GPS (WILAYAH KEC. SIRAMPOG, BREBES)
     // -------------------------------------------------------------------------
     function initLeafletMap() {
-      // Koordinat pusat Kecamatan Sirampog, Kabupaten Brebes, Jawa Tengah
       const defaultLat = -7.2345;
       const defaultLon = 109.0285;
 
@@ -1833,7 +1838,6 @@ html.dark input[type="radio"]:checked + div .text-xs.font-bold {
       }
 
       const filesToProcess = files.slice(0, remainingSlots);
-
       for (const file of filesToProcess) {
         if (!file.type.startsWith('image/')) continue;
         try {
@@ -1885,7 +1889,6 @@ html.dark input[type="radio"]:checked + div .text-xs.font-bold {
             const ctx = canvas.getContext('2d');
             ctx.drawImage(img, 0, 0, width, height);
 
-            // Kompresi ke JPEG kualitas 0.72
             const dataUrl = canvas.toDataURL('image/jpeg', 0.72);
             const base64Length = dataUrl.length - 'data:image/jpeg;base64,'.length;
             const compressedKB = Math.max(1, Math.round((base64Length * 3) / 4 / 1024));
@@ -1918,7 +1921,6 @@ html.dark input[type="radio"]:checked + div .text-xs.font-bold {
         btnClear.classList.add('hidden');
       }
 
-      // Render kartu foto terunggah + slot kosong pengingat hingga 3 slot
       let cardsHtml = uploadedPhotos.map((photo, idx) => `
         <div class="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 overflow-hidden flex flex-col justify-between shadow-sm">
           <div class="relative h-32 bg-slate-200 dark:bg-slate-900">
@@ -1939,7 +1941,6 @@ html.dark input[type="radio"]:checked + div .text-xs.font-bold {
         </div>
       `).join('');
 
-      // Tampilkan placeholder slot kosong jika foto masih < 3
       for (let i = count; i < 3; i++) {
         cardsHtml += `
           <label class="cursor-pointer rounded-xl border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-gov-500 bg-slate-50/50 dark:bg-slate-800/30 h-44 flex flex-col items-center justify-center p-3 text-center transition">
@@ -2183,12 +2184,10 @@ html.dark input[type="radio"]:checked + div .text-xs.font-bold {
             </div>
           </div>
 
-          <!-- Definisi Operasional Box -->
           <div class="bg-blue-50/70 dark:bg-slate-800/70 border-l-4 border-gov-500 rounded-r-xl p-3 mb-4 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-            <strong class="text-gov-700 dark:text-blue-400">Definisi Operasional (DO):</strong> ${crit.doText}
+            <strong class="text-gov-700 dark:text-blue-400">Kriteria/Definisi Operasional (DO):</strong> ${crit.doText}
           </div>
 
-          <!-- Pilihan Skala Rubrik 4 - 1 -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             ${crit.levels.map(lvl => `
               <label class="cursor-pointer block">
@@ -2254,7 +2253,6 @@ html.dark input[type="radio"]:checked + div .text-xs.font-bold {
       const breakdownEl = document.getElementById('score-breakdown-mini');
       if (breakdownEl) breakdownEl.innerHTML = miniBars.join('');
 
-      // Tentukan Kategori Prioritas
       const catBadge = document.getElementById('final-priority-badge');
       let categoryLabel = "";
       if (totalScore >= 85) {
@@ -2479,7 +2477,6 @@ html.dark input[type="radio"]:checked + div .text-xs.font-bold {
 
     function saveCurrentProposal(redirectToRekap = false) {
 	  const data = collectFormData();
-
 	  if (!data.namaUsulan || !data.desa) {
 		Swal.fire({
 		  icon: 'warning',
@@ -2488,17 +2485,14 @@ html.dark input[type="radio"]:checked + div .text-xs.font-bold {
 		});
 		return;
 	  }
-
 	  const existingIdx = savedProposals.findIndex(item => item.id === data.id);
 	  if (existingIdx >= 0) {
 		savedProposals[existingIdx] = data;
 	  } else {
 		savedProposals.push(data);
 	  }
-
 	  localStorage.setItem(STORAGE_REKAP_KEY, JSON.stringify(savedProposals));
 	  updateRekapCounter();
-
 	  // 🔥 Kirim ke Google Sheet
 	  pushToGoogleSheet(data);
 
@@ -2515,7 +2509,6 @@ html.dark input[type="radio"]:checked + div .text-xs.font-bold {
 	  }
 	}
 	
-	// Kirim data ke Google Sheet (async, non-blocking)
 	async function pushToGoogleSheet(data) {
 	  if (!GSHEET_WEB_APP_URL || GSHEET_WEB_APP_URL.includes('PASTE_URL')) {
 		console.warn('Google Sheet URL belum dikonfigurasi.');
@@ -2524,7 +2517,7 @@ html.dark input[type="radio"]:checked + div .text-xs.font-bold {
 	  try {
 		const res = await fetch(GSHEET_WEB_APP_URL, {
 		  method: 'POST',
-		  headers: { 'Content-Type': 'text/plain;charset=utf-8' }, // hindari preflight CORS
+		  headers: { 'Content-Type': 'text/plain;charset=utf-8' }, 
 		  body: JSON.stringify(data)
 		});
 		const json = await res.json();
@@ -2538,7 +2531,6 @@ html.dark input[type="radio"]:checked + div .text-xs.font-bold {
 	  }
 	}
 	
-	// Tarik semua data dari Google Sheet
 	async function pullFromGoogleSheet() {
 	  if (!GSHEET_WEB_APP_URL || GSHEET_WEB_APP_URL.includes('PASTE_URL')) {
 		console.warn('[GSheet] URL belum dikonfigurasi.');
@@ -2555,7 +2547,6 @@ html.dark input[type="radio"]:checked + div .text-xs.font-bold {
 	  }
 	}
 
-	// Tarik semua data dari Google Sheet (opsional, untuk sinkron rekap)
 	async function pullFromGoogleSheet() {
 	  if (!GSHEET_WEB_APP_URL || GSHEET_WEB_APP_URL.includes('PASTE_URL')) return [];
 	  try {
@@ -2583,9 +2574,7 @@ html.dark input[type="radio"]:checked + div .text-xs.font-bold {
       document.getElementById('badge-rekap-count').textContent = savedProposals.length;
     }
 	
-	// Konversi baris dari Sheet ke format savedProposals
 	function mapSheetRowToProposal(row) {
-	  // Parse field JSON yang disimpan sebagai string
 	  let timVerval = [];
 	  let photos = [];
 	  try {
@@ -2595,7 +2584,6 @@ html.dark input[type="radio"]:checked + div .text-xs.font-bold {
 		console.warn('Gagal parse JSON dari Sheet:', e);
 	  }
 
-	  // Rekonstruksi array aspects dari kolom Aspek1-7
 	  const aspects = [];
 	  for (let i = 1; i <= 7; i++) {
 		const status = row[`Aspek${i}`] || 'Ya';
@@ -2603,7 +2591,7 @@ html.dark input[type="radio"]:checked + div .text-xs.font-bold {
 		  no: i,
 		  title: VERVAL_ASPECTS[i - 1]?.title || `Aspek ${i}`,
 		  status: status,
-		  ket: '' // Keterangan detail tidak tersimpan per-aspek di Sheet
+		  ket: '' 
 		});
 	  }
 
@@ -2651,18 +2639,12 @@ html.dark input[type="radio"]:checked + div .text-xs.font-bold {
 		allowOutsideClick: false,
 		didOpen: () => Swal.showLoading()
 	  });
-
 	  const rows = await pullFromGoogleSheet();
-	  
 	  if (!rows || rows.length === 0) {
 		Swal.fire('Tidak Ada Data', 'Google Sheet kosong atau tidak dapat diakses.', 'info');
 		return;
 	  }
-
-	  // Konversi setiap baris
 	  const sheetProposals = rows.map(mapSheetRowToProposal);
-
-	  // Gabungkan dengan data lokal (hindari duplikat berdasarkan ID)
 	  const existingIds = new Set(savedProposals.map(p => p.id));
 	  let newCount = 0;
 	  
@@ -2671,18 +2653,14 @@ html.dark input[type="radio"]:checked + div .text-xs.font-bold {
 		  savedProposals.push(sp);
 		  newCount++;
 		} else {
-		  // Update data yang sudah ada
 		  const idx = savedProposals.findIndex(p => p.id === sp.id);
 		  if (idx >= 0) savedProposals[idx] = sp;
 		}
 	  });
 
-	  // Simpan ke localStorage
 	  localStorage.setItem(STORAGE_REKAP_KEY, JSON.stringify(savedProposals));
 	  updateRekapCounter();
 	  renderRekapTable();
-	  
-	  // Update peta jika sedang di tab rekap
 	  if (!document.getElementById('tab-rekap').classList.contains('hidden')) {
 		setTimeout(() => {
 		  if (mapRekapInstance) {
@@ -2708,7 +2686,6 @@ html.dark input[type="radio"]:checked + div .text-xs.font-bold {
       const searchQuery = (document.getElementById('rekap-search')?.value || '').toLowerCase();
       const statusFilter = document.getElementById('rekap-filter-status')?.value || 'ALL';
 
-      // Hitung statistik
       let v1 = 0, v2 = 0, v3 = 0, v4 = 0, v5 = 0, totalAnggaranLayak = 0;
       savedProposals.forEach(p => {
         if (p.kesimpulan === 'V1') { v1++; totalAnggaranLayak += (p.angTotal || 0); }
@@ -2726,7 +2703,6 @@ html.dark input[type="radio"]:checked + div .text-xs.font-bold {
       document.getElementById('stat-v5').textContent = v5;
       document.getElementById('stat-total-anggaran').textContent = formatRupiah(totalAnggaranLayak);
 
-      // Filter & Urutkan berdasarkan Skor Tertinggi
       const filtered = savedProposals
         .filter(item => {
           const matchStatus = statusFilter === 'ALL' || item.kesimpulan === statusFilter;
@@ -2805,7 +2781,6 @@ html.dark input[type="radio"]:checked + div .text-xs.font-bold {
       }).join('');
       lucide.createIcons();
 
-	  // Update peta bila sedang di tab rekap
 		if (!document.getElementById('tab-rekap').classList.contains('hidden')) {
 		  setTimeout(() => renderRekapMap(), 100);
 		}
@@ -3521,12 +3496,6 @@ html.dark input[type="radio"]:checked + div .text-xs.font-bold {
 	  sourceLabel: ''
 	};
 
-	/**
-	 * Buka lightbox zoom foto
-	 * @param {Array} photos - array { dataUrl, caption }
-	 * @param {number} startIndex - index foto awal
-	 * @param {string} sourceLabel - label sumber (misal "Usulan Desa Mendala")
-	 */
 	function openLightbox(photos, startIndex = 0, sourceLabel = '') {
 	  if (!photos || photos.length === 0) return;
 
@@ -3553,14 +3522,12 @@ html.dark input[type="radio"]:checked + div .text-xs.font-bold {
 	  document.getElementById('lightbox-counter').textContent = `${currentIndex + 1} / ${photos.length}`;
 	  document.getElementById('lightbox-source').textContent = sourceLabel ? `• ${sourceLabel}` : '';
 
-	  // Setup download
 	  const dlEl = document.getElementById('lightbox-download');
 	  dlEl.href = photo.dataUrl;
 	  const safeCaption = (photo.caption || `foto_${currentIndex + 1}`)
 		.replace(/[^a-zA-Z0-9]/g, '_').slice(0, 40);
 	  dlEl.download = `Foto_Lapangan_${safeCaption}_${currentIndex + 1}.jpg`;
 
-	  // Sembunyikan tombol navigasi jika hanya 1 foto
 	  const prevBtn = document.getElementById('lightbox-prev');
 	  const nextBtn = document.getElementById('lightbox-next');
 	  if (photos.length <= 1) {
@@ -3582,7 +3549,6 @@ html.dark input[type="radio"]:checked + div .text-xs.font-bold {
 	function lightboxNext() {
 	  if (lightboxState.photos.length <= 1) return;
 	  lightboxState.currentIndex = (lightboxState.currentIndex + 1) % lightboxState.photos.length;
-	  // Animasi ulang
 	  const imgEl = document.getElementById('lightbox-img');
 	  imgEl.style.animation = 'none';
 	  void imgEl.offsetWidth;
@@ -3600,7 +3566,6 @@ html.dark input[type="radio"]:checked + div .text-xs.font-bold {
 	  renderLightbox();
 	}
 
-	// Helper global agar bisa dipanggil dari HTML string di popup/modal
 	window.__openLightboxByProposal = function (proposalId, photoIndex) {
 	  const p = savedProposals.find(x => x.id === proposalId);
 	  if (!p || !p.photos || p.photos.length === 0) {
@@ -3617,7 +3582,6 @@ html.dark input[type="radio"]:checked + div .text-xs.font-bold {
 	  openLightbox(p.photos, photoIndex, `Usulan: ${p.desa || '-'} • ${p.namaUsulan || ''}`);
 	};
 
-	// Keyboard navigation (← → untuk navigasi, ESC untuk tutup)
 	document.addEventListener('keydown', (e) => {
 	  const lb = document.getElementById('photo-lightbox');
 	  if (!lb || lb.classList.contains('hidden')) return;
@@ -3626,7 +3590,6 @@ html.dark input[type="radio"]:checked + div .text-xs.font-bold {
 	  else if (e.key === 'ArrowLeft') lightboxPrev();
 	});
 
-	// Klik backdrop untuk tutup
 	document.addEventListener('DOMContentLoaded', () => {
 	  const lb = document.getElementById('photo-lightbox');
 	  if (lb) {
@@ -3641,14 +3604,12 @@ html.dark input[type="radio"]:checked + div .text-xs.font-bold {
 	function toggleLightboxSlideshow() {
 	  const btn = document.getElementById('lightbox-slideshow-btn');
 	  if (lightboxSlideshowInterval) {
-		// Stop
 		clearInterval(lightboxSlideshowInterval);
 		lightboxSlideshowInterval = null;
 		btn.innerHTML = `<i data-lucide="play" class="w-3 h-3"></i> <span>Slideshow</span>`;
 		btn.classList.remove('bg-rose-600', 'hover:bg-rose-700');
 		btn.classList.add('bg-blue-600', 'hover:bg-blue-700');
 	  } else {
-		// Start — putar tiap 3 detik
 		lightboxSlideshowInterval = setInterval(() => {
 		  lightboxNext();
 		}, 3000);
@@ -3659,8 +3620,6 @@ html.dark input[type="radio"]:checked + div .text-xs.font-bold {
 	  lucide.createIcons();
 	}
 
-	// Pastikan slideshow berhenti saat lightbox ditutup
-	// Modifikasi closeLightbox():
 	function closeLightbox() {
 	  if (lightboxSlideshowInterval) {
 		clearInterval(lightboxSlideshowInterval);
@@ -3676,6 +3635,22 @@ html.dark input[type="radio"]:checked + div .text-xs.font-bold {
 	  document.body.style.overflow = '';
 	  lightboxState.photos = [];
 	  lightboxState.currentIndex = 0;
+	}
+	function confirmLogout() {
+	  Swal.fire({
+		title: 'Keluar dari Aplikasi?',
+		text: 'Anda perlu memasukkan PIN lagi untuk masuk.',
+		icon: 'question',
+		showCancelButton: true,
+		confirmButtonText: 'Ya, Keluar',
+		cancelButtonText: 'Batal',
+		confirmButtonColor: '#e11d48'
+	  }).then(res => {
+		if (res.isConfirmed) {
+		  sessionStorage.removeItem('everval_logged_in');
+		  location.reload();
+		}
+	  });
 	}
   </script>
 </body>
