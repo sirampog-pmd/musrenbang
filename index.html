@@ -170,6 +170,183 @@ html.dark input[type="radio"]:checked + div .text-xs.font-bold {color: #93c5fd;}
   from { opacity: 0; width: 0; }
   to   { opacity: 1; width: 6rem; }
 }
+/* ========== TAB ALUR MUSRENBANG ========== */
+.alur-slide {
+  position: absolute;
+  inset: 0;
+  padding: 2rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: white;
+  opacity: 0;
+  transform: translateX(30px);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+  pointer-events: none;
+  overflow-y: auto;
+}
+.alur-slide.active {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
+}
+.alur-slide.exit-left {
+  opacity: 0;
+  transform: translateX(-30px);
+}
+
+.alur-slide h2 {
+  font-size: clamp(1.5rem, 3.5vw, 2.25rem);
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: 0.5rem;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+.alur-slide .slide-kicker {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #6ee7b7;
+  background: rgba(16, 185, 129, 0.15);
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  margin-bottom: 1rem;
+}
+.alur-slide .slide-divider {
+  height: 3px;
+  width: 60px;
+  background: linear-gradient(90deg, #10b981, #f59e0b);
+  border-radius: 9999px;
+  margin: 1rem 0 1.5rem;
+}
+.alur-slide .slide-content {
+  font-size: clamp(0.85rem, 1.3vw, 1rem);
+  line-height: 1.6;
+  color: #cbd5e1;
+}
+.alur-slide .slide-content strong {
+  color: #f1f5f9;
+}
+.alur-slide .slide-content ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.alur-slide .slide-content ul li {
+  position: relative;
+  padding-left: 1.75rem;
+  margin-bottom: 0.6rem;
+}
+.alur-slide .slide-content ul li::before {
+  content: '▸';
+  position: absolute;
+  left: 0;
+  color: #10b981;
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+/* Kartu dalam slide */
+.slide-card {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 0.75rem;
+  padding: 1rem 1.25rem;
+  backdrop-filter: blur(8px);
+}
+.slide-card-highlight {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(59, 130, 246, 0.15));
+  border: 1px solid rgba(16, 185, 129, 0.35);
+}
+
+/* Angka besar (kicker slide) */
+.slide-number-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.75rem;
+  background: linear-gradient(135deg, #2563eb, #10b981);
+  color: white;
+  font-weight: 800;
+  font-size: 1.1rem;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
+  margin-bottom: 0.75rem;
+}
+
+/* Dot indicator */
+.alur-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  background: rgba(148, 163, 184, 0.3);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
+  padding: 0;
+}
+.alur-dot:hover {
+  background: rgba(148, 163, 184, 0.6);
+  transform: scale(1.2);
+}
+.alur-dot.active {
+  background: linear-gradient(90deg, #2563eb, #10b981);
+  width: 28px;
+  border-radius: 9999px;
+}
+
+/* Tabel dalam slide */
+.alur-slide table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+.alur-slide table th,
+.alur-slide table td {
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.alur-slide table th {
+  background: rgba(255, 255, 255, 0.08);
+  color: #6ee7b7;
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.alur-slide table tr:last-child td {
+  border-bottom: none;
+}
+
+/* Fullscreen slide container */
+#alur-slide-container:fullscreen {
+  border-radius: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#alur-slide-container:fullscreen .alur-slide {
+  padding: 4rem 6rem;
+}
+#alur-slide-container:fullscreen .alur-slide h2 {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+}
+#alur-slide-container:fullscreen .slide-content {
+  font-size: clamp(1rem, 1.6vw, 1.4rem);
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .alur-slide {
+    padding: 1.5rem 1.25rem;
+  }
+}
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 min-h-screen flex flex-col">
@@ -344,6 +521,13 @@ html.dark input[type="radio"]:checked + div .text-xs.font-bold {color: #93c5fd;}
               0
             </span>
           </button>
+		  <button onclick="switchTab('tab-alur')" id="btn-tab-alur"
+			  class="tab-btn flex-1 sm:flex-none flex items-center justify-center sm:justify-start gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800">
+			  <span class="w-5 h-5 rounded-full bg-slate-200 dark:bg-slate-700 flex items-center justify-center text-[11px] font-bold">
+				<i data-lucide="presentation" class="w-3 h-3"></i>
+			  </span>
+			  <span>Alur Musrenbang</span>
+		  </button>
         </nav>
       </div>
     </div>
@@ -1068,6 +1252,71 @@ html.dark input[type="radio"]:checked + div .text-xs.font-bold {color: #93c5fd;}
       </div>
 
     </section>
+	
+	<!-- ===================================================================== -->
+	<!-- TAB 4: ALUR PELAKSANAAN MUSRENBANG (PRESENTASI SLIDE)                 -->
+	<!-- ===================================================================== -->
+	<section id="tab-alur" class="tab-content hidden space-y-4">
+
+	  <!-- Toolbar kontrol presentasi -->
+	  <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-3">
+		<div class="flex items-center gap-2 w-full sm:w-auto">
+		  <div class="w-9 h-9 rounded-lg bg-gov-100 dark:bg-gov-900/60 text-gov-600 dark:text-blue-400 flex items-center justify-center">
+			<i data-lucide="presentation" class="w-5 h-5"></i>
+		  </div>
+		  <div>
+			<h3 class="font-bold text-sm text-slate-900 dark:text-white">Alur Pelaksanaan Musrenbang</h3>
+			<p class="text-[11px] text-slate-500 dark:text-slate-400">Mode presentasi • gunakan ← → atau klik navigasi</p>
+		  </div>
+		</div>
+
+		<div class="flex items-center gap-2 w-full sm:w-auto justify-center">
+		  <!-- Progress bar -->
+		  <div class="flex items-center gap-2 flex-1 sm:flex-none">
+			<div class="w-32 sm:w-48 h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+			  <div id="alur-progress-bar" class="h-full bg-gradient-to-r from-gov-600 to-emerald-500 rounded-full transition-all duration-300" style="width: 12.5%"></div>
+			</div>
+			<span id="alur-slide-counter" class="text-xs font-bold text-slate-600 dark:text-slate-300 whitespace-nowrap">1 / 8</span>
+		  </div>
+
+		  <button onclick="prevAlurSlide()" title="Slide Sebelumnya (←)"
+			class="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
+			<i data-lucide="chevron-left" class="w-4 h-4"></i>
+		  </button>
+		  <button onclick="nextAlurSlide()" title="Slide Berikutnya (→)"
+			class="p-2 rounded-lg bg-gov-600 hover:bg-gov-700 text-white transition shadow">
+			<i data-lucide="chevron-right" class="w-4 h-4"></i>
+		  </button>
+		  <button onclick="toggleAlurFullscreen()" title="Presentasi Fullscreen (F)"
+			class="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
+			<i data-lucide="maximize" class="w-4 h-4"></i>
+		  </button>
+		</div>
+	  </div>
+
+	  <!-- Container slide -->
+	  <div id="alur-slide-container" class="relative bg-gradient-to-br from-slate-900 via-gov-900 to-slate-900 rounded-2xl shadow-2xl overflow-hidden" style="min-height: 70vh;">
+		<!-- Slide di-render via JS -->
+	  </div>
+
+	  <!-- Navigasi bawah + dot indicator -->
+	  <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-3 shadow-sm flex items-center justify-between gap-2">
+		<button onclick="prevAlurSlide()"
+		  class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-sm font-semibold transition">
+		  <i data-lucide="arrow-left" class="w-4 h-4"></i>
+		  <span class="hidden sm:inline">Sebelumnya</span>
+		</button>
+
+		<!-- Dots -->
+		<div id="alur-dots" class="flex items-center gap-1.5 flex-wrap justify-center"></div>
+
+		<button onclick="nextAlurSlide()"
+		  class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gov-600 hover:bg-gov-700 text-white text-sm font-semibold transition shadow">
+		  <span class="hidden sm:inline">Berikutnya</span>
+		  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+		</button>
+	  </div>
+	</section>
 
   </main>
 
@@ -1341,6 +1590,7 @@ html.dark input[type="radio"]:checked + div .text-xs.font-bold {color: #93c5fd;}
 
       evaluateAutoConclusion();
       updateAllCalculations();
+      renderAlurSlides();
       lucide.createIcons();
 	  
     });
@@ -1515,6 +1765,340 @@ html.dark input[type="radio"]:checked + div .text-xs.font-bold {color: #93c5fd;}
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
+
+	// ============== TAB ALUR MUSRENBANG (PRESENTASI) ==============
+	let alurCurrentSlide = 0;
+	const ALUR_SLIDES = [
+	  // ---------- SLIDE 1: COVER ----------
+	  {
+		kicker: "Musrenbang RKPD Kabupaten Brebes 2028",
+		title: "Alur Pelaksanaan Musrenbang RKPD Kabupaten di Kecamatan",
+		content: `
+		  <div class="text-center py-4">
+			<div class="mx-auto w-20 h-20 rounded-2xl bg-gradient-to-br from-gov-600 to-emerald-600 flex items-center justify-center mb-5 shadow-2xl">
+			  <span style="font-size: 2rem;">
+				<img src="https://kaligiri-maju.com/favicon.png" alt="Logo Brebes"  style="width:121px;height:auto;border-radius:41%;" >
+			  </span>
+			</div>
+			<p class="text-2xl sm:text-3xl font-bold text-white mb-2">Sirampog Hebat, Brebes Beres</p>
+			<p class="text-sm text-blue-200 mb-6">Kecamatan Sirampog • Kabupaten Brebes • Tahun Anggaran 2028</p>
+			<div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/20 text-xs text-slate-200">
+			  <span>▶</span> Tekan tombol <b>Berikutnya</b> atau <b>→</b> untuk memulai presentasi
+			</div>
+		  </div>
+		`,
+		layout: "center"
+	  },
+
+	  // ---------- SLIDE 2: KEDUDUKAN & FUNGSI ----------
+	  {
+		kicker: "Bagian 1",
+		title: "Kedudukan dan Fungsi",
+		content: `
+		  <p class="mb-4">Musrenbang RKPD Kabupaten di Kecamatan merupakan forum pembahasan hasil Musrenbang Desa/Kelurahan untuk <strong>penajaman, penyelarasan, klarifikasi, dan kesepakatan</strong> usulan pembangunan sebagai bahan penyusunan <strong>RKPD Kabupaten Brebes Tahun 2028</strong>.</p>
+		  <div class="slide-card slide-card-highlight mb-4">
+			<p class="text-amber-200 font-semibold mb-2">⚠ Bukan forum untuk mengakomodasi seluruh usulan secara otomatis</p>
+			<p class="text-sm">Melainkan forum untuk memastikan usulan yang diteruskan ke Kabupaten memenuhi prinsip:</p>
+			<div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-3">
+			  <div class="text-center p-2 rounded-lg bg-white/10 border border-white/15">
+				<div class="text-emerald-300 font-bold text-sm">Tepat</div>
+				<div class="text-xs">Masalah</div>
+			  </div>
+			  <div class="text-center p-2 rounded-lg bg-white/10 border border-white/15">
+				<div class="text-emerald-300 font-bold text-sm">Tepat</div>
+				<div class="text-xs">Sasaran</div>
+			  </div>
+			  <div class="text-center p-2 rounded-lg bg-white/10 border border-white/15">
+				<div class="text-emerald-300 font-bold text-sm">Tepat</div>
+				<div class="text-xs">Kewenangan</div>
+			  </div>
+			  <div class="text-center p-2 rounded-lg bg-white/10 border border-white/15">
+				<div class="text-emerald-300 font-bold text-sm">Tepat</div>
+				<div class="text-xs">Prioritas</div>
+			  </div>
+			</div>
+		  </div>
+		`,
+		layout: "left"
+	  },
+
+	  // ---------- SLIDE 3: TUJUAN ----------
+	  {
+		kicker: "Bagian 2",
+		title: "Tujuan Musrenbang 2028",
+		content: `
+		  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+			<div class="slide-card">
+			  <div class="text-emerald-300 font-bold text-sm mb-1">01 • Penajaman</div>
+			  <p class="text-xs text-slate-300">Melakukan penajaman terhadap permasalahan dan kebutuhan pembangunan hasil Musrenbang Desa/Kelurahan.</p>
+			</div>
+			<div class="slide-card">
+			  <div class="text-emerald-300 font-bold text-sm mb-1">02 • Penyelarasan</div>
+			  <p class="text-xs text-slate-300">Menyelaraskan usulan Desa/Kelurahan dengan sasaran dan prioritas pembangunan Kabupaten Brebes 2028.</p>
+			</div>
+			<div class="slide-card">
+			  <div class="text-emerald-300 font-bold text-sm mb-1">03 • Klarifikasi</div>
+			  <p class="text-xs text-slate-300">Klarifikasi kewenangan, lokasi, kelompok sasaran, kebutuhan, dan kesiapan teknis.</p>
+			</div>
+			<div class="slide-card">
+			  <div class="text-emerald-300 font-bold text-sm mb-1">04 • Identifikasi Lintas</div>
+			  <p class="text-xs text-slate-300">Identifikasi kebutuhan pembangunan lintas Desa/Kelurahan dan/atau lintas sektor.</p>
+			</div>
+			<div class="slide-card">
+			  <div class="text-emerald-300 font-bold text-sm mb-1">05 • Prioritas</div>
+			  <p class="text-xs text-slate-300">Menyusun urutan prioritas usulan Kecamatan berdasarkan kriteria yang ditetapkan.</p>
+			</div>
+			<div class="slide-card">
+			  <div class="text-emerald-300 font-bold text-sm mb-1">06 • Daftar Usulan</div>
+			  <p class="text-xs text-slate-300">Menghasilkan Daftar Usulan berkualitas sebagai bahan penyusunan RKPD Kabupaten Brebes 2028.</p>
+			</div>
+		  </div>
+		`,
+		layout: "left"
+	  },
+
+	  // ---------- SLIDE 4: TAHAPAN PERSIAPAN ----------
+	  {
+		kicker: "Bagian 3",
+		title: "Tahapan Persiapan • Tim Verval",
+		content: `
+		  <div class="slide-card mb-3">
+			<p class="text-sm mb-2"><strong>Pembentukan:</strong> Camat membentuk Tim Verifikasi dan Validasi (Tim Verval) melalui <strong>Surat Keputusan Camat</strong>.</p>
+			<p class="text-xs text-slate-300"><strong>Keanggotaan:</strong> ASN Pemerintah Kecamatan + ASN UPT Perangkat Daerah Kabupaten sesuai wilayah kerja. <strong>Ketua:</strong> Kepala Seksi Pemberdayaan Masyarakat Desa.</p>
+		  </div>
+		  <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+			<div class="slide-card text-center">
+			  <div class="slide-number-badge mx-auto">a</div>
+			  <div class="text-emerald-300 font-bold text-sm mb-1">Rekap Usulan</div>
+			  <p class="text-xs text-slate-300">Merekap semua usulan pembangunan hasil Musrenbang Desa/Kelurahan.</p>
+			</div>
+			<div class="slide-card text-center">
+			  <div class="slide-number-badge mx-auto">b</div>
+			  <div class="text-emerald-300 font-bold text-sm mb-1">Validasi & Verifikasi</div>
+			  <p class="text-xs text-slate-300">Kesesuaian kewenangan, kondisi eksisting, kebutuhan, standar teknis, kesiapan pelaksanaan.</p>
+			</div>
+			<div class="slide-card text-center">
+			  <div class="slide-number-badge mx-auto">c</div>
+			  <div class="text-emerald-300 font-bold text-sm mb-1">Skoring Prioritas</div>
+			  <p class="text-xs text-slate-300">Khusus usulan wajib/infrastruktur prioritas 1 dari seluruh Musrenbang Desa.</p>
+			</div>
+		  </div>
+		`,
+		layout: "left"
+	  },
+
+	  // ---------- SLIDE 5: VERIFIKASI AWAL ----------
+	  {
+		kicker: "Bagian 4",
+		title: "Verifikasi Awal Sebelum Musrenbang Kecamatan",
+		content: `
+		  <p class="text-sm mb-3">Dilakukan verifikasi awal terhadap usulan Desa untuk memastikan:</p>
+		  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+			<div class="slide-card text-xs">✓ Usulan telah dibahas & ditetapkan melalui <strong>Berita Acara Musrenbang Desa</strong></div>
+			<div class="slide-card text-xs">✓ Permasalahan dan kebutuhan dapat <strong>dijelaskan</strong></div>
+			<div class="slide-card text-xs">✓ <strong>Lokasi dan volume</strong> dapat diidentifikasi</div>
+			<div class="slide-card text-xs">✓ <strong>Kelompok penerima manfaat</strong> jelas</div>
+			<div class="slide-card text-xs">✓ <strong>Kewenangan</strong> penyelenggara dapat ditentukan</div>
+			<div class="slide-card text-xs">✓ Sesuai ketentuan <strong>peraturan perundang-undangan</strong></div>
+			<div class="slide-card text-xs sm:col-span-2">✓ Tersedia <strong>data pendukung</strong> yang memadai</div>
+		  </div>
+		`,
+		layout: "left"
+	  },
+
+	  // ---------- SLIDE 6: PENENTUAN PRIORITAS ----------
+	  {
+		kicker: "Bagian 5",
+		title: "Penentuan Prioritas Usulan",
+		content: `
+		  <p class="text-xs mb-3">Dilakukan secara <strong>objektif, transparan, dan dapat dipertanggungjawabkan</strong> dengan mempertimbangkan 6 kriteria:</p>
+		  <table>
+			<thead>
+			  <tr><th style="width:40px;">No</th><th>Kriteria</th><th style="width:80px; text-align:right;">Bobot</th></tr>
+			</thead>
+			<tbody>
+			  <tr><td>1</td><td>Kesesuaian Prioritas Daerah dan Kewenangan</td><td style="text-align:right; color:#6ee7b7; font-weight:bold;">25%</td></tr>
+			  <tr><td>2</td><td>Tingkat Mendesaknya Masalah / Urgensi</td><td style="text-align:right; color:#6ee7b7; font-weight:bold;">20%</td></tr>
+			  <tr><td>3</td><td>Jangkauan dan Kelompok Sasaran Penerima</td><td style="text-align:right; color:#6ee7b7; font-weight:bold;">20%</td></tr>
+			  <tr><td>4</td><td>Kesiapan Lokasi dan Dokumen Dasar</td><td style="text-align:right; color:#6ee7b7; font-weight:bold;">15%</td></tr>
+			  <tr><td>5</td><td>Dampak Langsung bagi Aktivitas Warga</td><td style="text-align:right; color:#6ee7b7; font-weight:bold;">15%</td></tr>
+			  <tr><td>6</td><td>Kinerja Pelunasan Pajak Daerah Desa/Kelurahan</td><td style="text-align:right; color:#6ee7b7; font-weight:bold;">5%</td></tr>
+			  <tr><td colspan="2" style="text-align:right; font-weight:bold; background:rgba(16,185,129,0.15);">Jumlah</td><td style="text-align:right; font-weight:bold; background:rgba(16,185,129,0.15); color:#fbbf24;">100%</td></tr>
+			</tbody>
+		  </table>
+		  <p class="text-[11px] text-slate-400 mt-2 italic">Hasil penilaian adalah alat bantu musyawarah — bukan pengganti prinsip partisipasi & kesepakatan.</p>
+		`,
+		layout: "left"
+	  },
+
+	  // ---------- SLIDE 7: HASIL YANG DIHARAPKAN ----------
+	  {
+		kicker: "Bagian 6",
+		title: "Hasil yang Diharapkan",
+		content: `
+		  <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+			<div>
+			  <div class="text-emerald-300 font-bold text-sm mb-2">📋 A. Daftar Prioritas Kecamatan</div>
+			  <div class="slide-card mb-2 text-xs">
+				<p class="mb-1">Maksimal <strong>3 usulan infrastruktur</strong></p>
+				<p class="mb-1">Daftar <strong>usulan bantuan keuangan</strong></p>
+				<p>Daftar <strong>usulan tematik</strong> (sesuai jumlah desa)</p>
+			  </div>
+			  <div class="slide-card text-[11px] text-amber-200">
+				⚠ Usulan yang telah dibahas <strong>tidak dapat dirubah</strong>. Perubahan berimplikasi pada alur waktu penyusunan dokumen 2028.
+			  </div>
+			</div>
+			<div>
+			  <div class="text-emerald-300 font-bold text-sm mb-2">📝 B. Ketentuan Usulan Desa</div>
+			  <div class="slide-card text-xs space-y-1.5">
+				<p>Setiap Desa maksimal <strong>4 usulan</strong>:</p>
+				<p class="pl-3">• <strong>2 usulan infrastruktur</strong></p>
+				<p class="pl-3">• <strong>1 usulan tematik</strong></p>
+				<p class="pl-3">• <strong>1 usulan bantuan keuangan</strong></p>
+				<p class="pt-2 text-emerald-300 text-[11px]">Prioritas 1 infrastruktur → skoring Tim Verval → 3 besar usulan infrastruktur kecamatan</p>
+			  </div>
+			</div>
+		  </div>
+		`,
+		layout: "left"
+	  },
+
+	  // ---------- SLIDE 8: TEMA PEMBANGUNAN 2028 ----------
+	  {
+		kicker: "Arah Kebijakan",
+		title: "Tema Pembangunan Kabupaten Brebes 2028",
+		content: `
+		  <div class="slide-card slide-card-highlight mb-3">
+			<p class="text-sm sm:text-base text-emerald-200 italic leading-relaxed">
+			  "Mewujudkan Tata Kelola Pemerintahan yang Berintegritas, Demokratis, Partisipatif, dan Adaptif untuk mendukung Pemerataan Ekonomi Hijau"
+			</p>
+		  </div>
+		  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+			<div class="slide-card text-xs">
+			  <div class="text-emerald-300 font-bold mb-1">a. Digitalisasi Tata Kelola</div>
+			  <p class="text-slate-300">Meningkatkan penggunaan TIK untuk transparansi & akuntabilitas tata kelola pemerintahan daerah.</p>
+			</div>
+			<div class="slide-card text-xs">
+			  <div class="text-emerald-300 font-bold mb-1">b. Penegakan Hukum Berbasis Teknologi</div>
+			  <p class="text-slate-300">Penguatan kelembagaan penegakan hukum & keamanan berbasis teknologi untuk keterbukaan informasi.</p>
+			</div>
+			<div class="slide-card text-xs">
+			  <div class="text-emerald-300 font-bold mb-1">c. Digitalisasi Infrastruktur Desa</div>
+			  <p class="text-slate-300">Pengembangan potensi desa melalui digitalisasi infrastruktur & penguatan kelembagaan.</p>
+			</div>
+			<div class="slide-card text-xs">
+			  <div class="text-emerald-300 font-bold mb-1">d. Penguatan BUMDes</div>
+			  <p class="text-slate-300">Pembentukan BUMDes untuk pemberdayaan komunitas lokal & perputaran pendanaan desa.</p>
+			</div>
+		  </div>
+		`,
+		layout: "left"
+	  }
+	];
+
+	function renderAlurSlides() {
+	  const container = document.getElementById('alur-slide-container');
+	  const dotsContainer = document.getElementById('alur-dots');
+	  if (!container) return;
+
+	  // Render semua slide
+	  container.innerHTML = ALUR_SLIDES.map((slide, idx) => `
+		<div class="alur-slide ${idx === 0 ? 'active' : ''}" data-slide="${idx}">
+		  ${slide.layout === 'center' ? `
+			<div class="slide-kicker">${slide.kicker}</div>
+			<div class="slide-content">${slide.content}</div>
+		  ` : `
+			<div class="slide-kicker">${slide.kicker}</div>
+			<h2>${slide.title}</h2>
+			<div class="slide-divider"></div>
+			<div class="slide-content">${slide.content}</div>
+		  `}
+		</div>
+	  `).join('');
+
+	  // Render dots
+	  if (dotsContainer) {
+		dotsContainer.innerHTML = ALUR_SLIDES.map((_, i) => `
+		  <button class="alur-dot ${i === 0 ? 'active' : ''}" onclick="goToAlurSlide(${i})" title="Slide ${i + 1}"></button>
+		`).join('');
+	  }
+
+	  updateAlurUI();
+	}
+
+	function updateAlurUI() {
+	  const slides = document.querySelectorAll('.alur-slide');
+	  slides.forEach((s, i) => {
+		s.classList.remove('active', 'exit-left');
+		if (i === alurCurrentSlide) s.classList.add('active');
+		else if (i < alurCurrentSlide) s.classList.add('exit-left');
+	  });
+
+	  const dots = document.querySelectorAll('.alur-dot');
+	  dots.forEach((d, i) => d.classList.toggle('active', i === alurCurrentSlide));
+
+	  const total = ALUR_SLIDES.length;
+	  const counter = document.getElementById('alur-slide-counter');
+	  if (counter) counter.textContent = `${alurCurrentSlide + 1} / ${total}`;
+
+	  const bar = document.getElementById('alur-progress-bar');
+	  if (bar) bar.style.width = `${((alurCurrentSlide + 1) / total) * 100}%`;
+	}
+
+	function nextAlurSlide() {
+	  if (alurCurrentSlide < ALUR_SLIDES.length - 1) {
+		alurCurrentSlide++;
+		updateAlurUI();
+	  }
+	}
+
+	function prevAlurSlide() {
+	  if (alurCurrentSlide > 0) {
+		alurCurrentSlide--;
+		updateAlurUI();
+	  }
+	}
+
+	function goToAlurSlide(idx) {
+	  alurCurrentSlide = Math.max(0, Math.min(idx, ALUR_SLIDES.length - 1));
+	  updateAlurUI();
+	}
+
+	function toggleAlurFullscreen() {
+	  const el = document.getElementById('alur-slide-container');
+	  if (!el) return;
+	  if (!document.fullscreenElement) {
+		el.requestFullscreen?.().catch(() => {});
+	  } else {
+		document.exitFullscreen?.();
+	  }
+	}
+
+	// Keyboard shortcut (← → spasi F) — hanya aktif saat tab alur terbuka
+	document.addEventListener('keydown', (e) => {
+	  const tabAlur = document.getElementById('tab-alur');
+	  if (!tabAlur || tabAlur.classList.contains('hidden')) return;
+	  // Abaikan jika sedang fokus di input
+	  const tag = document.activeElement?.tagName;
+	  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+
+	  if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+		e.preventDefault();
+		nextAlurSlide();
+	  } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+		e.preventDefault();
+		prevAlurSlide();
+	  } else if (e.key === 'Home') {
+		e.preventDefault();
+		goToAlurSlide(0);
+	  } else if (e.key === 'End') {
+		e.preventDefault();
+		goToAlurSlide(ALUR_SLIDES.length - 1);
+	  } else if (e.key.toLowerCase() === 'f') {
+		e.preventDefault();
+		toggleAlurFullscreen();
+	  }
+	});
 
     // -------------------------------------------------------------------------
     // 6. RENDER KOMPONEN DINAMIS TAB 1 (ASPEK, KESIMPULAN, TIM VERVAL)
