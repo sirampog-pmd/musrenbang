@@ -2152,13 +2152,14 @@
 
 	// Fungsi Dummy Data (Untuk ngetes tampilan sebelum ada data asli)
 	function loadDummyDataForRekap() {
-	  if (savedProposals.length > 0) return;
-	  savedProposals = [
-		{ id: '1', desa: 'Desa Benda', kecamatan: 'Sirampog', namaUsulan: 'Pembangunan Rabat Beton Jalan Usaha Tani', opdTujuan: 'Dinas PUPR', jenisUsulan: 'Infrastruktur', angTotal: 150000000, totalScore: 92.5, kesimpulan: 'V1', priorityCategory: 'Sangat Prioritas', lat: -7.2345, lon: 109.0285 },
-		{ id: '2', desa: 'Desa Kaligiri', kecamatan: 'Sirampog', namaUsulan: 'Pengadaan Traktor Tangan', opdTujuan: 'Dinas Pertanian', jenisUsulan: 'Bantuan Keuangan', angTotal: 45000000, totalScore: 88.0, kesimpulan: 'V2', priorityCategory: 'Prioritas', lat: -7.2400, lon: 109.0300 },
-		{ id: '3', desa: 'Desa Kaligiri', kecamatan: 'Sirampog', namaUsulan: 'Pembelian Mobil Ambulans', opdTujuan: 'Dinas Kesehatan', jenisUsulan: 'Bantuan Keuangan', angTotal: 350000000, totalScore: 60.0, kesimpulan: 'V4', priorityCategory: 'Tidak Prioritas', lat: -7.2400, lon: 109.0300 }
-	  ];
-	  localStorage.setItem(STORAGE_REKAP_KEY, JSON.stringify(savedProposals));
+//	  if (savedProposals.length > 0) return;
+//	  savedProposals = [
+//		{ id: '1', desa: 'Desa Benda', kecamatan: 'Sirampog', namaUsulan: 'Pembangunan Rabat Beton Jalan Usaha Tani', opdTujuan: 'Dinas PUPR', jenisUsulan: 'Infrastruktur', angTotal: 150000000, totalScore: 92.5, kesimpulan: 'V1', priorityCategory: 'Sangat Prioritas', lat: -7.2345, lon: 109.0285 },
+//		{ id: '2', desa: 'Desa Kaligiri', kecamatan: 'Sirampog', namaUsulan: 'Pengadaan Traktor Tangan', opdTujuan: 'Dinas Pertanian', jenisUsulan: 'Bantuan Keuangan', angTotal: 45000000, totalScore: 88.0, kesimpulan: 'V2', priorityCategory: 'Prioritas', lat: -7.2400, lon: 109.0300 },
+//		{ id: '3', desa: 'Desa Kaligiri', kecamatan: 'Sirampog', namaUsulan: 'Pembelian Mobil Ambulans', opdTujuan: 'Dinas Kesehatan', jenisUsulan: 'Bantuan Keuangan', angTotal: 350000000, totalScore: 60.0, kesimpulan: 'V4', priorityCategory: 'Tidak Prioritas', lat: -7.2400, lon: 109.0300 }
+//	  ];
+//	  localStorage.setItem(STORAGE_REKAP_KEY, JSON.stringify(savedProposals));
+		loadFromGoogleSheet();
 	}
 
 	// Di bagian atas, setelah STORAGE_SLIDES_KEY
