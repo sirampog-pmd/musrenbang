@@ -10,6 +10,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <!-- Leaflet untuk Peta -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -1178,7 +1181,7 @@
           <button type="button" onclick="enterAsGuest()"
             class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold text-sm transition">
             <i data-lucide="eye" class="w-4 h-4"></i>
-            Masuk sebagai Guest (Presentasi Saja)
+            Masuk sebagai Tamu
           </button>
         </form>
 
@@ -1208,14 +1211,14 @@
         <div>
           <div class="flex items-center gap-2">
             <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white leading-none">
-              SLIDE MUSRENBANG <span class="text-gov-600 dark:text-blue-400">2028</span>
+              Kecamatan <span class="text-gov-600 dark:text-blue-400">SIRAMPOG</span>
             </h1>
             <span id="role-badge" class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
               Admin Mode
             </span>
           </div>
           <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-            Kecamatan Sirampog, Kabupaten Brebes &bull; Kelola & Tayangkan Alur Perencanaan
+            Kecamatan Sirampog, Kabupaten Brebes &bull; Sirampog Hebat - Brebes Beres
           </p>
         </div>
       </div>
@@ -1257,6 +1260,15 @@
           </span>
           <span>Alur Perencanaan (Presentasi)</span>
         </button>
+		
+		<button onclick="switchTab('tab-rekap')" id="btn-tab-rekap"
+		  class="tab-btn flex-1 sm:flex-none flex items-center justify-center sm:justify-start gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800">
+		  <span class="w-5 h-5 rounded-full bg-slate-200 dark:bg-slate-700 flex items-center justify-center text-[11px] font-bold">
+			<i data-lucide="bar-chart-2" class="w-3 h-3"></i>
+		  </span>
+		  <span>Rekap & Peringkat</span>
+		</button>
+		
       </nav>
     </div>
   </div>
@@ -1267,11 +1279,11 @@
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
     <div class="flex items-center gap-2 text-slate-600 dark:text-slate-300">
       <span id="status-bar-text" class="inline-flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 font-medium">
-        <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> Perubahan slide & narasi otomatis tersimpan dan langsung tampil di Tab 2
+        <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> Tahun Perencanaan: <strong class="text-slate-700 dark:text-slate-200">RKPD Kabupaten Brebes Tahun 2028</strong>
       </span>
     </div>
     <div class="text-slate-500 dark:text-slate-400">
-      Tahun Perencanaan: <strong class="text-slate-700 dark:text-slate-200">RKPD Kabupaten Brebes Tahun 2028</strong>
+      <!--Tahun Perencanaan: <strong class="text-slate-700 dark:text-slate-200">RKPD Kabupaten Brebes Tahun 2028</strong>-->
     </div>
   </div>
 </div>
@@ -1919,6 +1931,127 @@
 	  </div>
 
 	</section>
+	
+
+<!-- ===================================================================== -->
+    <!-- TAB 3: REKAP & PERINGKAT PRIORITAS USULAN TERSIMPAN                   -->
+    <!-- ===================================================================== -->
+    <section id="tab-rekap" class="tab-content hidden space-y-6">
+
+      <!-- Statistik Ringkas -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+        <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="text-xs text-slate-500 dark:text-slate-400 font-medium">Total Usulan</div>
+          <div id="stat-total" class="text-2xl font-extrabold text-slate-900 dark:text-white mt-1">0</div>
+        </div>
+        <div class="bg-emerald-50/70 dark:bg-emerald-950/30 p-4 rounded-2xl border border-emerald-200 dark:border-emerald-800/60">
+          <div class="text-xs text-emerald-700 dark:text-emerald-400 font-semibold">V1 Valid & Layak</div>
+          <div id="stat-v1" class="text-2xl font-extrabold text-emerald-700 dark:text-emerald-300 mt-1">0</div>
+        </div>
+        <div class="bg-blue-50/70 dark:bg-blue-950/30 p-4 rounded-2xl border border-blue-200 dark:border-blue-800/60">
+          <div class="text-xs text-blue-700 dark:text-blue-400 font-semibold">V2 Perbaikan</div>
+          <div id="stat-v2" class="text-2xl font-extrabold text-blue-700 dark:text-blue-300 mt-1">0</div>
+        </div>
+        <div class="bg-amber-50/70 dark:bg-amber-950/30 p-4 rounded-2xl border border-amber-200 dark:border-amber-800/60">
+          <div class="text-xs text-amber-700 dark:text-amber-400 font-semibold">V3 Belum Siap</div>
+          <div id="stat-v3" class="text-2xl font-extrabold text-amber-700 dark:text-amber-300 mt-1">0</div>
+        </div>
+        <div class="bg-purple-50/70 dark:bg-purple-950/30 p-4 rounded-2xl border border-purple-200 dark:border-purple-800/60">
+          <div class="text-xs text-purple-700 dark:text-purple-400 font-semibold">V4 Non-Kewenangan</div>
+          <div id="stat-v4" class="text-2xl font-extrabold text-purple-700 dark:text-purple-300 mt-1">0</div>
+        </div>
+        <div class="bg-rose-50/70 dark:bg-rose-950/30 p-4 rounded-2xl border border-rose-200 dark:border-rose-800/60">
+          <div class="text-xs text-rose-700 dark:text-rose-400 font-semibold">V5 Tidak Valid</div>
+          <div id="stat-v5" class="text-2xl font-extrabold text-rose-700 dark:text-rose-300 mt-1">0</div>
+        </div>
+      </div>
+
+      <!-- Total Pagu Indikatif Valid Banner -->
+      <div class="bg-gradient-to-r from-slate-900 to-gov-900 rounded-2xl p-5 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-md">
+        <div>
+          <div class="text-xs text-blue-200 uppercase tracking-wider font-semibold">Total Estimasi Anggaran Usulan Layak (V1 + V2)</div>
+          <div id="stat-total-anggaran" class="text-2xl sm:text-3xl font-extrabold font-display mt-1 text-emerald-400">
+            Rp 0
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="loadFromGoogleSheet()" 
+			  class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition">
+			  <i data-lucide="cloud-download" class="w-4 h-4"></i>
+			  Muat dari Sheet
+		  </button>
+		  <button onclick="exportCSV()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition">
+            <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+            Export Excel (CSV)
+          </button>
+          <button onclick="exportJSON()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-semibold transition">
+            <i data-lucide="download" class="w-4 h-4"></i>
+            Backup JSON
+          </button>
+        </div>
+      </div>
+	  
+	  <!-- PETA LOKASI USULAN TERSIMPAN -->
+		<div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+		  <div class="px-5 py-4 bg-slate-50/80 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+			<div class="flex items-center gap-2.5">
+			  <div class="w-8 h-8 rounded-lg bg-gov-100 dark:bg-gov-900/60 text-gov-600 dark:text-blue-400 flex items-center justify-center font-bold text-sm">
+				<i data-lucide="map" class="w-4 h-4"></i>
+			  </div>
+			  <div>
+				<h3 class="font-bold text-base text-slate-900 dark:text-white">Peta Sebaran Lokasi Usulan</h3>
+				<p class="text-xs text-slate-500 dark:text-slate-400">Klik penanda untuk melihat detail usulan dan foto lapangan</p>
+			  </div>
+			</div>
+			<span id="map-usulan-count" class="px-3 py-1 rounded-full bg-gov-100 dark:bg-gov-900/60 text-gov-700 dark:text-blue-300 text-xs font-bold">
+			  0 Usulan
+			</span>
+		  </div>
+		  <div id="map-rekap" class="w-full h-96"></div>
+		</div>
+
+      <!-- Filter & Tabel Daftar Usulan -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+        <div class="p-4 sm:p-5 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="relative flex-1 max-w-md">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input type="text" id="rekap-search" oninput="renderRekapTable()" placeholder="Cari nama usulan, desa, kecamatan, atau OPD..."
+              class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 pl-10 pr-4 py-2 text-xs sm:text-sm focus:ring-2 focus:ring-gov-500 outline-none" />
+          </div>
+
+          <div class="flex items-center gap-2">
+            <select id="rekap-filter-status" onchange="renderRekapTable()"
+              class="rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs sm:text-sm font-medium outline-none">
+              <option value="ALL">Semua Status (V1 - V5)</option>
+              <option value="V1">V1 - Valid dan Layak</option>
+              <option value="V2">V2 - Valid dengan Perbaikan</option>
+              <option value="V3">V3 - Valid Tetapi Belum Siap</option>
+              <option value="V4">V4 - Tidak Sesuai Kewenangan</option>
+              <option value="V5">V5 - Tidak Valid</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-100/80 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 text-xs uppercase tracking-wider border-b border-slate-200 dark:border-slate-700">
+                <th class="py-3.5 px-4 w-16 text-center">Rank</th>
+                <th class="py-3.5 px-4">Desa / Kecamatan</th>
+                <th class="py-3.5 px-4">Nama Usulan & OPD Tujuan</th>
+                <th class="py-3.5 px-4 text-right">Anggaran (Rp)</th>
+                <th class="py-3.5 px-4 text-center">Kesimpulan</th>
+                <th class="py-3.5 px-4 text-center">Skor Prioritas</th>
+                <th class="py-3.5 px-4 text-center">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="rekap-tbody" class="divide-y divide-slate-200 dark:divide-slate-800 text-sm">
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>	
 
 </main>
 
@@ -1926,16 +2059,107 @@
 <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-4 mt-auto">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
     <div>
-      <strong>Presentasi & CMS Slide Musrenbang</strong> &bull; Kecamatan Sirampog, Kabupaten Brebes
+      <strong>Musrenbang RKPD</strong> &bull; Kecamatan Sirampog, Kabupaten Brebes
     </div>
     <div>
-      Sinkronisasi Otomatis antara Tab Admin & Tab Alur Perencanaan
+      Sirampog Hebat - Brebes Beres
     </div>
   </div>
 </footer>
 
 <script>
   const STORAGE_SLIDES_KEY = 'musrenbang_sirampog_slides_v1';
+  
+  const STORAGE_REKAP_KEY = 'musrenbang_sirampog_rekap_v1';
+  
+  // Pastikan URL ini sesuai dengan milik Anda
+	const GSHEET_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbwfU59i4N5ox4Khz3E85h56owBc8KYM1SRHBoM9ew0OXDrSBycq5SWWoa8UyJX69-ZRHQ/exec';
+
+	// Pemetaan dari kolom Sheet (PascalCase) ke format JS (camelCase)
+	function mapSheetRowToProposal(row) {
+	  let timVerval = [];
+	  let photos = [];
+	  try {
+		timVerval = typeof row.TimVerval === 'string' ? JSON.parse(row.TimVerval) : (row.TimVerval || []);
+		photos = typeof row.PhotosJSON === 'string' ? JSON.parse(row.PhotosJSON) : (row.PhotosJSON || []);
+	  } catch (e) {
+		console.warn('Gagal parse JSON dari Sheet:', e);
+	  }
+
+	  const aspects = [];
+	  for (let i = 1; i <= 7; i++) {
+		const status = row[`Aspek${i}`] || 'Ya';
+		aspects.push({
+		  no: i,
+		  title: `Aspek ${i}`, // Atau ambil dari konstanta VERVAL_ASPECTS jika ada
+		  status: status,
+		  ket: '' 
+		});
+	  }
+
+	  return {
+		id: row.ID || `sheet-${Date.now()}-${Math.random()}`,
+		updatedAt: row.UpdatedAt,
+		desa: row.Desa || '-',
+		alamat: row.Alamat || '-',
+		lat: row.Lat || null,
+		lon: row.Lon || null,
+		namaUsulan: row.NamaUsulan || '-',
+		jenisUsulan: row.JenisUsulan || '-',
+		opdTujuan: row.OPD || '-',
+		volumeAwal: row.VolumeAwal,
+		aspects: aspects,
+		penerimaManfaat: row.PenerimaManfaat || '-',
+		kelompokRentan: row.KelompokRentan || '-',
+		dampak: row.Dampak || '-',
+		photos: photos,
+		angVolume: row.AnggaranVolume,
+		angSatuan: row.AnggaranSatuan,
+		angHargaSatuan: row.AnggaranHargaSatuan,
+		angTotal: parseFloat(row.AnggaranTotal) || 0,
+		kesimpulan: row.Kesimpulan || 'V3',
+		catatanVerval: row.CatatanVerval || '',
+		scores: {
+		  k1: parseInt(row.SkorK1) || 0,
+		  k2: parseInt(row.SkorK2) || 0,
+		  k3: parseInt(row.SkorK3) || 0,
+		  k4: parseInt(row.SkorK4) || 0,
+		  k5: parseInt(row.SkorK5) || 0,
+		  k6: parseInt(row.SkorK6) || 0
+		},
+		totalScore: parseFloat(row.TotalSkor) || 0,
+		priorityCategory: row.KategoriPrioritas || '-',
+		timVerval: timVerval,
+		kecamatan: 'Sirampog',
+		kabupaten: 'Brebes'
+	  };
+	}
+
+	let savedProposals = [];
+
+	const KESIMPULAN_OPTIONS = [
+	  { code: 'V1', label: 'Valid dan Layak', badgeClass: 'bg-emerald-100 text-emerald-800 border-emerald-200' },
+	  { code: 'V2', label: 'Valid dengan Perbaikan', badgeClass: 'bg-blue-100 text-blue-800 border-blue-200' },
+	  { code: 'V3', label: 'Valid Belum Siap', badgeClass: 'bg-amber-100 text-amber-800 border-amber-200' },
+	  { code: 'V4', label: 'Tidak Sesuai Kewenangan', badgeClass: 'bg-purple-100 text-purple-800 border-purple-200' },
+	  { code: 'V5', label: 'Tidak Valid', badgeClass: 'bg-rose-100 text-rose-800 border-rose-200' }
+	];
+
+	// Format Rupiah
+	function formatRupiah(angka) {
+	  return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(angka || 0);
+	}
+
+	// Fungsi Dummy Data (Untuk ngetes tampilan sebelum ada data asli)
+	function loadDummyDataForRekap() {
+	  if (savedProposals.length > 0) return;
+	  savedProposals = [
+		{ id: '1', desa: 'Desa Benda', kecamatan: 'Sirampog', namaUsulan: 'Pembangunan Rabat Beton Jalan Usaha Tani', opdTujuan: 'Dinas PUPR', jenisUsulan: 'Infrastruktur', angTotal: 150000000, totalScore: 92.5, kesimpulan: 'V1', priorityCategory: 'Sangat Prioritas', lat: -7.2345, lon: 109.0285 },
+		{ id: '2', desa: 'Desa Kaligiri', kecamatan: 'Sirampog', namaUsulan: 'Pengadaan Traktor Tangan', opdTujuan: 'Dinas Pertanian', jenisUsulan: 'Bantuan Keuangan', angTotal: 45000000, totalScore: 88.0, kesimpulan: 'V2', priorityCategory: 'Prioritas', lat: -7.2400, lon: 109.0300 },
+		{ id: '3', desa: 'Desa Kaligiri', kecamatan: 'Sirampog', namaUsulan: 'Pembelian Mobil Ambulans', opdTujuan: 'Dinas Kesehatan', jenisUsulan: 'Bantuan Keuangan', angTotal: 350000000, totalScore: 60.0, kesimpulan: 'V4', priorityCategory: 'Tidak Prioritas', lat: -7.2400, lon: 109.0300 }
+	  ];
+	  localStorage.setItem(STORAGE_REKAP_KEY, JSON.stringify(savedProposals));
+	}
 
 	// Di bagian atas, setelah STORAGE_SLIDES_KEY
 	const STORAGE_THEME_KEY = 'musrenbang_sirampog_theme_v1';
@@ -2259,6 +2483,13 @@
 	  initThemePicker();
 	  initTransitionPicker();
 	  initStaggerPicker();
+	  
+	  const savedRekap = localStorage.getItem(STORAGE_REKAP_KEY);
+	  if (savedRekap) {
+		savedProposals = JSON.parse(savedRekap);
+	  } else {
+		loadDummyDataForRekap(); // Hapus baris ini jika data asli sudah siap
+	  }
 
 	  const sync = document.getElementById('alur-narasi-sync');
 	  if (sync) {
@@ -2348,6 +2579,16 @@
     if (status === 'true' || status === 'guest') {
       const splash = document.getElementById('splash-screen');
       if (splash) splash.remove();
+
+		const isGuest = sessionStorage.getItem('everval_logged_in') === 'guest';
+		if (isGuest) {
+		  const badge = document.getElementById('role-badge');
+		  if (badge) badge.textContent = 'Guest Mode';
+		  const btnAdmin = document.getElementById('btn-tab-admin');
+		  if (btnAdmin) btnAdmin.classList.add('hidden');
+		  switchTab('tab-alur');
+		}
+		
       if (status === 'guest') applyGuestMode();
       return;
     }
@@ -2471,7 +2712,8 @@
     }).then(res => {
       if (res.isConfirmed) {
         sessionStorage.removeItem('everval_logged_in');
-        location.reload();
+        //location.reload();
+		window.location.href='https://sirampog-pmd.github.io/musrenbang/';
       }
     });
   }
@@ -2495,12 +2737,14 @@
     }
 
     if (tabId === 'tab-alur') {
-      renderAlurSlides();
-    } else {
-      if (AUTOPLAY_STATE.active) stopAlurAutoplay();
-      if (NARASI_STATE.speaking) stopNarasi();
-      renderAdminSlideList();
-    }
+	  renderAlurSlides();
+	} else if (tabId === 'tab-rekap') {
+	  renderRekapTable();
+	} else {
+	  if (AUTOPLAY_STATE.active) stopAlurAutoplay();
+	  if (NARASI_STATE.speaking) stopNarasi();
+	  renderAdminSlideList();
+	}
 
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
@@ -4383,5 +4627,491 @@
 	// }
 
 </script>
+<script>
+	let mapRekapInstance = null;
+	let rekapMarkersLayer = null;
+    // -------------------------------------------------------------------------
+    // REKAP, RANKING PRIORITAS, & EXPORT CSV / JSON
+    // -------------------------------------------------------------------------
+    function renderRekapTable() {
+      const searchQuery = (document.getElementById('rekap-search')?.value || '').toLowerCase();
+      const statusFilter = document.getElementById('rekap-filter-status')?.value || 'ALL';
+
+      let v1 = 0, v2 = 0, v3 = 0, v4 = 0, v5 = 0, totalAnggaranLayak = 0;
+      savedProposals.forEach(p => {
+        if (p.kesimpulan === 'V1') { v1++; totalAnggaranLayak += (p.angTotal || 0); }
+        else if (p.kesimpulan === 'V2') { v2++; totalAnggaranLayak += (p.angTotal || 0); }
+        else if (p.kesimpulan === 'V3') v3++;
+        else if (p.kesimpulan === 'V4') v4++;
+        else if (p.kesimpulan === 'V5') v5++;
+      });
+
+      document.getElementById('stat-total').textContent = savedProposals.length;
+      document.getElementById('stat-v1').textContent = v1;
+      document.getElementById('stat-v2').textContent = v2;
+      document.getElementById('stat-v3').textContent = v3;
+      document.getElementById('stat-v4').textContent = v4;
+      document.getElementById('stat-v5').textContent = v5;
+      document.getElementById('stat-total-anggaran').textContent = formatRupiah(totalAnggaranLayak);
+
+      const filtered = savedProposals
+        .filter(item => {
+          const matchStatus = statusFilter === 'ALL' || item.kesimpulan === statusFilter;
+          const matchText =
+            (item.namaUsulan || '').toLowerCase().includes(searchQuery) ||
+            (item.desa || '').toLowerCase().includes(searchQuery) ||
+            (item.kecamatan || '').toLowerCase().includes(searchQuery) ||
+            (item.opdTujuan || '').toLowerCase().includes(searchQuery);
+          return matchStatus && matchText;
+        })
+        .sort((a, b) => (b.totalScore || 0) - (a.totalScore || 0));
+
+      const tbody = document.getElementById('rekap-tbody');
+      if (filtered.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="7" class="py-10 text-center text-slate-400 dark:text-slate-500">
+              <div class="flex flex-col items-center justify-center gap-2">
+                <i data-lucide="folder-open" class="w-8 h-8 opacity-50"></i>
+                <p class="text-sm font-medium">Belum ada data usulan tersimpan yang sesuai filter.</p>
+              </div>
+            </td>
+          </tr>
+        `;
+        lucide.createIcons();
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((item, idx) => {
+        const opt = KESIMPULAN_OPTIONS.find(o => o.code === item.kesimpulan) || KESIMPULAN_OPTIONS[0];
+        return `
+          <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition">
+            <td class="py-3.5 px-4 text-center">
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded-full font-extrabold text-xs ${idx === 0 ? 'bg-amber-400 text-slate-900' : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300'}">
+                #${idx + 1}
+              </span>
+            </td>
+            <td class="py-3.5 px-4">
+              <div class="font-bold text-slate-800 dark:text-slate-100">${escapeHtml(item.desa)}</div>
+              <div class="text-xs text-slate-500">Kec. ${escapeHtml(item.kecamatan || '-')}</div>
+            </td>
+            <td class="py-3.5 px-4">
+              <div class="font-semibold text-slate-900 dark:text-white">${escapeHtml(item.namaUsulan)}</div>
+              <div class="text-xs text-gov-600 dark:text-blue-400 mt-0.5">${escapeHtml(item.opdTujuan || '-')} &bull; ${escapeHtml(item.jenisUsulan)}</div>
+            </td>
+            <td class="py-3.5 px-4 text-right font-mono font-semibold text-slate-800 dark:text-slate-200">
+              ${formatRupiah(item.angTotal)}
+            </td>
+            <td class="py-3.5 px-4 text-center">
+              <span class="px-2.5 py-1 rounded-md text-[11px] font-bold border ${opt.badgeClass}">
+                ${item.kesimpulan}
+              </span>
+            </td>
+            <td class="py-3.5 px-4 text-center">
+              <div class="text-base font-extrabold text-gov-600 dark:text-blue-400">${(item.totalScore || 0).toFixed(2)}</div>
+              <div class="text-[10px] text-slate-500">${item.priorityCategory || ''}</div>
+            </td>
+            <td class="py-3.5 px-4 text-center">
+              <div class="inline-flex items-center gap-1">
+                <button onclick="printSavedProposalPDF('${item.id}')" title="Cetak PDF Berita Acara"
+                  class="p-2 rounded-lg bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 transition">
+                  <i data-lucide="printer" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+      lucide.createIcons();
+
+		if (!document.getElementById('tab-rekap').classList.contains('hidden')) {
+		  setTimeout(() => renderRekapMap(), 100);
+		}
+    }
+	
+	// ================= PETA LOKASI USULAN DI TAB REKAP =================
+	function initRekapMap() {
+	  if (mapRekapInstance) {
+		setTimeout(() => mapRekapInstance.invalidateSize(), 150);
+		return;
+	  }
+	  const defaultLat = -7.2345;
+	  const defaultLon = 109.0285;
+
+	  mapRekapInstance = L.map('map-rekap').setView([defaultLat, defaultLon], 12);
+	  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+		attribution: '&copy; OpenStreetMap | Kec. Sirampog, Kab. Brebes'
+	  }).addTo(mapRekapInstance);
+
+	  rekapMarkersLayer = L.layerGroup().addTo(mapRekapInstance);
+	}
+
+	function renderRekapMap() {
+	  if (!mapRekapInstance) initRekapMap();
+	  rekapMarkersLayer.clearLayers();
+
+	  const validProposals = savedProposals.filter(p => {
+		const lat = parseFloat(p.lat);
+		const lon = parseFloat(p.lon);
+		return !isNaN(lat) && !isNaN(lon) && lat !== 0 && lon !== 0;
+	  });
+
+	  document.getElementById('map-usulan-count').textContent = `${validProposals.length} Usulan`;
+
+	  if (validProposals.length === 0) {
+		mapRekapInstance.setView([-7.2345, 109.0285], 12);
+		return;
+	  }
+
+	  const bounds = [];
+	  validProposals.forEach((p, idx) => {
+		const lat = parseFloat(p.lat);
+		const lon = parseFloat(p.lon);
+		bounds.push([lat, lon]);
+
+		// Warna marker sesuai kesimpulan
+		const colorMap = {
+		  'V1': '#10b981', 'V2': '#3b82f6', 'V3': '#f59e0b',
+		  'V4': '#a855f7', 'V5': '#ef4444'
+		};
+		const color = colorMap[p.kesimpulan] || '#2563eb';
+
+		const markerIcon = L.divIcon({
+		  className: 'custom-marker',
+		  html: `<div style="background:${color};width:28px;height:28px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,0.3);display:flex;align-items:center;justify-content:center;">
+			<span style="transform:rotate(45deg);color:#fff;font-weight:bold;font-size:11px;">${idx + 1}</span>
+		  </div>`,
+		  iconSize: [28, 28],
+		  iconAnchor: [14, 28],
+		  popupAnchor: [0, -28]
+		});
+
+		const marker = L.marker([lat, lon], { icon: markerIcon });
+		marker.bindPopup(buildPopupContent(p, idx + 1), {
+		  maxWidth: 320,
+		  className: 'custom-popup'
+		});
+		rekapMarkersLayer.addLayer(marker);
+	  });
+
+	  if (bounds.length > 0) {
+		mapRekapInstance.fitBounds(bounds, { padding: [40, 40], maxZoom: 16 });
+	  }
+	}
+
+	function buildPopupContent(p, rank) {
+	  const fmt = n => new Intl.NumberFormat('id-ID').format(n || 0);
+	  const photos = (p.photos || []).slice(0, 3);
+
+	  const escAttr = s => String(s || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+	  
+	  const photosHtml = photos.length
+		? `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px;">
+			 ${photos.map((f, i) => `
+			   <div>
+				 <img src="${f.dataUrl}" 
+					  alt="${escapeHtml(f.caption || 'Foto ' + (i + 1))}"
+					  title="Klik untuk perbesar"
+					  class="photo-zoomable"
+					  onclick="window.__openLightboxByProposal('${p.id}', ${i})"
+					  style="width:100%;height:80px;object-fit:cover;border-radius:6px;border:1px solid #e2e8f0;" />
+				 <div style="font-size:10px;color:#64748b;margin-top:2px;text-align:center;">${escapeHtml(f.caption || '')}</div>
+			   </div>`).join('')}
+		   </div>
+		   <div style="font-size:10px;color:#94a3b8;margin-top:4px;text-align:center;">💡 Klik foto untuk memperbesar & mengunduh</div>`
+		: `<div style="color:#94a3b8;font-style:italic;font-size:12px;">Belum ada foto</div>`;
+
+	  const badgeColor = {
+		'V1': '#10b981', 'V2': '#3b82f6', 'V3': '#f59e0b',
+		'V4': '#a855f7', 'V5': '#ef4444'
+	  }[p.kesimpulan] || '#64748b';
+
+	  return `
+		<div style="font-family:Inter,sans-serif;font-size:12px;line-height:1.4;">
+		  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+			<span style="background:#1e40af;color:#fff;padding:2px 8px;border-radius:10px;font-size:10px;font-weight:bold;">Rank #${rank}</span>
+			<span style="background:${badgeColor};color:#fff;padding:2px 8px;border-radius:10px;font-size:10px;font-weight:bold;">${p.kesimpulan || '-'}</span>
+		  </div>
+		  <div style="font-weight:bold;font-size:13px;color:#0f172a;margin-bottom:2px;">${escapeHtml(p.namaUsulan || '-')}</div>
+		  <div style="color:#475569;margin-bottom:4px;">
+			<i>${escapeHtml(p.desa || '-')}, Kec. Sirampog</i><br>
+			<span style="font-size:11px;">${escapeHtml(p.alamat || '-')}</span>
+		  </div>
+		  <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;font-size:11px;color:#334155;margin-top:6px;padding-top:6px;border-top:1px dashed #cbd5e1;">
+			<div><b>OPD:</b> ${escapeHtml((p.opdTujuan || '-').substring(0, 30))}</div>
+			<div><b>Skor:</b> ${p.totalScore || 0}</div>
+			<div><b>Anggaran:</b> Rp ${fmt(p.angTotal)}</div>
+			<div><b>Jenis:</b> ${escapeHtml((p.jenisUsulan || '-').substring(0, 15))}</div>
+		  </div>
+		  ${photosHtml}
+		  <button onclick="openProposalDetail('${p.id}')" style="margin-top:8px;width:100%;padding:6px;background:#2563eb;color:#fff;border:none;border-radius:6px;font-size:11px;font-weight:bold;cursor:pointer;">
+			Lihat Detail Lengkap →
+		  </button>
+		</div>
+	  `;
+	}
+
+	// Modal detail usulan lengkap
+	function openProposalDetail(id) {
+	  const p = savedProposals.find(x => x.id === id);
+	  if (!p) return;
+
+	  const fmt = n => new Intl.NumberFormat('id-ID').format(n || 0);
+	  const photos = p.photos || [];
+	  const photosHtml = photos.length
+		? `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px;">
+			${photos.map(f => `
+			  <div>
+				<img src="${f.dataUrl}" style="width:100%;height:80px;object-fit:cover;border-radius:6px;border:1px solid #e2e8f0;" />
+				<div style="font-size:10px;color:#64748b;margin-top:2px;text-align:center;">${escapeHtml(f.caption || '')}</div>
+			  </div>`).join('')}
+		  </div>`
+		: `<div style="color:#94a3b8;font-style:italic;font-size:12px;">Belum ada foto</div>`;
+
+	  const aspekHtml = (p.aspects || []).map(a => `
+		<tr>
+		  <td style="padding:4px;border:1px solid #e2e8f0;font-size:11px;">${a.no}. ${escapeHtml(a.title)}</td>
+		  <td style="padding:4px;border:1px solid #e2e8f0;text-align:center;font-size:11px;">
+			<span style="padding:2px 8px;border-radius:10px;background:${a.status === 'Ya' ? '#d1fae5' : '#fee2e2'};color:${a.status === 'Ya' ? '#065f46' : '#991b1b'};font-weight:bold;">${a.status}</span>
+		  </td>
+		  <td style="padding:4px;border:1px solid #e2e8f0;font-size:11px;">${escapeHtml(a.ket || '-')}</td>
+		</tr>
+	  `).join('');
+
+	  Swal.fire({
+		width: 720,
+		html: `
+		  <div style="text-align:left;font-family:Inter,sans-serif;font-size:12px;line-height:1.4;">
+			<h3 style="font-size:16px;font-weight:bold;color:#1e40af;margin-bottom:4px;">${escapeHtml(p.namaUsulan)}</h3>
+			<div style="color:#64748b;margin-bottom:8px;">${escapeHtml(p.desa)}, Kec. ${escapeHtml(p.kecamatan)} • ${escapeHtml(p.jenisUsulan || '-')} • OPD: ${escapeHtml(p.opdTujuan || '-')}</div>
+			<div style="background:#eff6ff;padding:8px;border-radius:6px;margin-bottom:8px;">
+			  <b>Alamat:</b> ${escapeHtml(p.alamat || '-')}<br>
+			  <b>Koordinat:</b> ${p.lat || '-'}, ${p.lon || '-'}<br>
+			  <b>Anggaran:</b> Rp ${fmt(p.angTotal)} (${p.angVolume || '-'} ${p.angSatuan || ''})<br>
+			  <b>Kesimpulan:</b> ${p.kesimpulan || '-'} • <b>Total Skor:</b> ${p.totalScore || 0} / 100<br>
+			  <b>Kategori:</b> ${p.priorityCategory || '-'}
+			</div>
+			<div style="margin-bottom:8px;"><b>Penerima Manfaat:</b> ${escapeHtml(p.penerimaManfaat || '-')}<br>
+			<b>Kelompok Rentan:</b> ${escapeHtml(p.kelompokRentan || '-')}<br>
+			<b>Dampak Jika Tidak Ditangani:</b> ${escapeHtml(p.dampak || '-')}</div>
+			<details style="margin-bottom:8px;"><summary style="cursor:pointer;font-weight:bold;color:#1e40af;">▸ 7 Aspek Verifikasi</summary>
+			  <table style="width:100%;border-collapse:collapse;margin-top:4px;">${aspekHtml}</table>
+			</details>
+			<div><b>Dokumentasi Foto Lapangan (${photos.length}):</b>${photosHtml}</div>
+			${p.catatanVerval ? `<div style="margin-top:8px;padding:6px;background:#fef3c7;border-radius:6px;"><b>Catatan Tim Verval:</b> ${escapeHtml(p.catatanVerval)}</div>` : ''}
+		  </div>
+		`,
+		showCloseButton: true,
+		confirmButtonText: 'Tutup',
+		confirmButtonColor: '#2563eb'
+	  });
+	}
+
+    function editSavedProposal(id) {
+      const target = savedProposals.find(p => p.id === id);
+      if (!target) return;
+      currentEditId = target.id;
+      document.getElementById('edit-mode-indicator').classList.remove('hidden');
+      populateFormWithData(target);
+      saveDraftToStorage();
+      switchTab('tab-verval');
+      Swal.fire({
+        toast: true,
+        position: 'top-end',
+        icon: 'info',
+        title: 'Memuat data usulan untuk diedit',
+        showConfirmButton: false,
+        timer: 2000
+      });
+    }
+
+    function exportCSV() {
+      if (savedProposals.length === 0) {
+        Swal.fire('Data Kosong', 'Belum ada usulan yang disimpan untuk diexport.', 'info');
+        return;
+      }
+
+      const sorted = [...savedProposals].sort((a, b) => (b.totalScore || 0) - (a.totalScore || 0));
+      const headers = [
+        "Peringkat", "Kecamatan", "Desa/Kelurahan", "Alamat", "Latitude", "Longitude",
+        "Nama Usulan", "Jenis Usulan", "OPD Tujuan", "Volume", "Satuan", "Anggaran (Rp)",
+        "Kesimpulan Verval", "Skor Prioritas", "Kategori Prioritas", "Penerima Manfaat", "Catatan Tim Verval"
+      ];
+
+      const rows = sorted.map((p, i) => [
+        i + 1,
+        `"${(p.kecamatan || '').replace(/"/g, '""')}"`,
+        `"${(p.desa || '').replace(/"/g, '""')}"`,
+        `"${(p.alamat || '').replace(/"/g, '""')}"`,
+        p.lat || '',
+        p.lon || '',
+        `"${(p.namaUsulan || '').replace(/"/g, '""')}"`,
+        `"${(p.jenisUsulan || '').replace(/"/g, '""')}"`,
+        `"${(p.opdTujuan || '').replace(/"/g, '""')}"`,
+        p.angVolume || '',
+        `"${(p.angSatuan || '').replace(/"/g, '""')}"`,
+        p.angTotal || 0,
+        p.kesimpulan || '',
+        p.totalScore || 0,
+        `"${(p.priorityCategory || '').replace(/"/g, '""')}"`,
+        `"${(p.penerimaManfaat || '').replace(/"/g, '""')}"`,
+        `"${(p.catatanVerval || '').replace(/"/g, '""')}"`
+      ]);
+
+      const csvContent = "data:text/csv;charset=utf-8," + [headers.join(","), ...rows.map(r => r.join(","))].join("\n");
+      const encodedUri = encodeURI(csvContent);
+      const link = document.createElement("a");
+      link.setAttribute("href", encodedUri);
+      link.setAttribute("download", `Rekap_Verval_Musrenbang_2027_${new Date().toISOString().slice(0, 10)}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    function exportJSON() {
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(savedProposals, null, 2));
+      const link = document.createElement('a');
+      link.setAttribute("href", dataStr);
+      link.setAttribute("download", `Backup_Verval_Musrenbang_2027.json`);
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+    }
+
+// Kerangka fungsi (placeholder) agar tidak error saat tombol diklik
+function editSavedProposal(id) {
+  Swal.fire('Fitur Edit', 'Fungsi edit usulan akan diarahkan ke form Verval (jika ada).', 'info');
+}
+function printSavedProposalPDF(id) {
+  Swal.fire('Cetak PDF', 'Fitur cetak PDF akan segera hadir.', 'info');
+}
+
+async function loadFromGoogleSheet() {
+  Swal.fire({
+    title: 'Memuat data dari Google Sheet...',
+    allowOutsideClick: false,
+    didOpen: () => Swal.showLoading()
+  });
+
+  try {
+    // Panggil fungsi pull yang sudah Anda buat
+    const response = await fetch(GSHEET_WEB_APP_URL);
+    if (!response.ok) throw new Error('Network response was not ok');
+    
+    const rows = await response.json();
+    
+    if (!rows || rows.length === 0) {
+      Swal.fire('Tidak Ada Data', 'Google Sheet kosong atau format tidak sesuai.', 'info');
+      return;
+    }
+
+    // Map data dari Sheet ke format lokal
+    const sheetProposals = rows.map(mapSheetRowToProposal);
+    const existingIds = new Set(savedProposals.map(p => p.id));
+    let newCount = 0;
+    let updateCount = 0;
+
+    // Gabungkan data baru dengan data yang ada di localStorage
+    sheetProposals.forEach(sp => {
+      if (!existingIds.has(sp.id)) {
+        savedProposals.push(sp);
+        newCount++;
+      } else {
+        const idx = savedProposals.findIndex(p => p.id === sp.id);
+        if (idx >= 0) {
+          savedProposals[idx] = sp;
+          updateCount++;
+        }
+      }
+    });
+
+    // Simpan ke localStorage
+    localStorage.setItem(STORAGE_REKAP_KEY, JSON.stringify(savedProposals));
+    
+    // Render ulang UI
+    renderRekapTable();
+    if (typeof updateRekapCounter === 'function') updateRekapCounter();
+
+    // Jika tab rekap sedang aktif, render peta
+    if (!document.getElementById('tab-rekap').classList.contains('hidden')) {
+      setTimeout(() => {
+        if (mapRekapInstance) {
+          renderRekapMap();
+        }
+      }, 200);
+    }
+
+    Swal.fire({
+      icon: 'success',
+      title: 'Berhasil Dimuat!',
+      text: `${newCount} usulan baru ditambahkan, ${updateCount} diperbarui.`,
+      timer: 2500,
+      showConfirmButton: false
+    });
+
+  } catch (error) {
+    console.error('Gagal memuat dari Sheet:', error);
+    Swal.fire('Gagal Memuat', `Terjadi kesalahan: ${error.message}`, 'error');
+  }
+}
+
+async function deleteFromSheet(id) {
+  try {
+    // Asumsi backend menerima POST dengan action=delete dan parameter id
+    const formData = new URLSearchParams();
+    formData.append('action', 'delete');
+    formData.append('id', id);
+
+    const response = await fetch(GSHEET_WEB_APP_URL, {
+      method: 'POST',
+      body: formData,
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' }
+    });
+    
+    // (Opsional) Cek respon dari Apps Script
+    return await response.json();
+  } catch (e) {
+    console.warn('Gagal menghapus di Google Sheet:', e);
+    return { status: 'error', message: e.message };
+  }
+}
+
+// Perbarui fungsi deleteSavedProposal yang sudah ada
+function deleteSavedProposal(id) {
+  Swal.fire({
+    title: 'Hapus Usulan Ini?',
+    text: 'Data akan dihapus dari aplikasi (dan Google Sheet jika terhubung).',
+    icon: 'warning',
+    showCancelButton: true,
+    confirmButtonColor: '#e11d48',
+    confirmButtonText: 'Ya, Hapus',
+    cancelButtonText: 'Batal'
+  }).then(async (res) => {
+    if (res.isConfirmed) {
+      // Tampilkan loading
+      Swal.fire({ title: 'Menghapus...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+      
+      // 1. Hapus dari backend
+      await deleteFromSheet(id);
+      
+      // 2. Hapus dari state lokal & localStorage
+      savedProposals = savedProposals.filter(p => p.id !== id);
+      localStorage.setItem(STORAGE_REKAP_KEY, JSON.stringify(savedProposals));
+      
+      // 3. Render ulang
+      renderRekapTable();
+      if (mapRekapInstance) renderRekapMap();
+      
+      Swal.fire({ toast: true, position: 'top-end', icon: 'success', title: 'Usulan dihapus', showConfirmButton: false, timer: 2000 });
+    }
+  });
+}
+
+function window__openLightboxByProposal(id, idx) {
+  // Fungsi placeholder
+}
+
+</script>
+
 </body>
 </html>
