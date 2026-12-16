@@ -107,7 +107,8 @@
 .photo-zoomable:hover {transform: scale(1.04);box-shadow: 0 4px 16px rgba(37, 99, 235, 0.4);filter: brightness(1.1);}
 .photo-zoomable::after {content: '🔍';position: absolute;top: 4px;right: 4px;font-size: 11px;background: rgba(0,0,0,0.6);color: #fff;padding: 1px 5px;border-radius: 4px;opacity: 0;transition: opacity 0.2s;pointer-events: none;}
 .photo-zoomable:hover::after {opacity: 1;}
-	  
+
+
     /* ========== TAB ALUR MUSRENBANG ========== */
     .alur-slide {
       position: absolute;
@@ -2101,7 +2102,7 @@
     </button>
   </div>
 </div>
-	
+
 <!-- FOOTER -->
 <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-4 mt-auto">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
@@ -5101,7 +5102,24 @@
 	  void imgEl.offsetWidth;
 	  imgEl.style.animation = '';
 	  renderLightbox();
-	}	
+	}
+
+	window.__openLightboxByProposal = function (proposalId, photoIndex) {
+	  const p = savedProposals.find(x => x.id === proposalId);
+	  if (!p || !p.photos || p.photos.length === 0) {
+		Swal.fire({
+		  toast: true,
+		  position: 'top-end',
+		  icon: 'info',
+		  title: 'Foto tidak tersedia',
+		  showConfirmButton: false,
+		  timer: 1800
+		});
+		return;
+	  }
+	  openLightbox(p.photos, photoIndex, `Usulan: ${p.desa || '-'} • ${p.namaUsulan || ''}`);
+	};
+	
 // Kerangka fungsi (placeholder) agar tidak error saat tombol diklik
 function editSavedProposal(id) {
   Swal.fire('Fitur Edit', 'Fungsi edit usulan akan diarahkan ke form Verval (jika ada).', 'info');
@@ -5230,13 +5248,15 @@ function deleteSavedProposal(id) {
     }
   });
 }
-	document.addEventListener('keydown', (e) => {
-	  const lb = document.getElementById('photo-lightbox');
-	  if (!lb || lb.classList.contains('hidden')) return;
-	  if (e.key === 'Escape') closeLightbox();
-	  else if (e.key === 'ArrowRight') lightboxNext();
-	  else if (e.key === 'ArrowLeft') lightboxPrev();
-	});
+
+document.addEventListener('keydown', (e) => {
+  const lb = document.getElementById('photo-lightbox');
+  if (!lb || lb.classList.contains('hidden')) return;
+  if (e.key === 'Escape') closeLightbox();
+  else if (e.key === 'ArrowRight') lightboxNext();
+  else if (e.key === 'ArrowLeft') lightboxPrev();
+});
+
 </script>
 
 </body>
