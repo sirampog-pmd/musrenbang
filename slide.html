@@ -98,6 +98,16 @@
       to { opacity: 1; width: 6rem; }
     }
 
+/* ========== LIGHTBOX ZOOM FOTO ========== */
+#photo-lightbox {animation: fadeIn 0.2s ease-out;}
+#photo-lightbox img {animation: zoomIn 0.25s ease-out;user-select: none;-webkit-user-drag: none;}
+@keyframes fadeIn {from { opacity: 0; }to   { opacity: 1; }}
+@keyframes zoomIn {from { opacity: 0; transform: scale(0.92); }to   { opacity: 1; transform: scale(1); }}
+.photo-zoomable {cursor: zoom-in;transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;position: relative;}
+.photo-zoomable:hover {transform: scale(1.04);box-shadow: 0 4px 16px rgba(37, 99, 235, 0.4);filter: brightness(1.1);}
+.photo-zoomable::after {content: '🔍';position: absolute;top: 4px;right: 4px;font-size: 11px;background: rgba(0,0,0,0.6);color: #fff;padding: 1px 5px;border-radius: 4px;opacity: 0;transition: opacity 0.2s;pointer-events: none;}
+.photo-zoomable:hover::after {opacity: 1;}
+	  
     /* ========== TAB ALUR MUSRENBANG ========== */
     .alur-slide {
       position: absolute;
@@ -2055,6 +2065,43 @@
 
 </main>
 
+<!-- MODAL LIGHTBOX ZOOM FOTO -->
+<div id="photo-lightbox" onclick="if(event.target === this) closeLightbox()"
+  class="hidden fixed inset-0 z-[100000] bg-black/90 backdrop-blur-sm flex flex-col items-center justify-center p-4">
+  <div class="w-full max-w-4xl flex items-center justify-between text-white mb-3">
+    <div class="text-xs sm:text-sm font-semibold truncate pr-4">
+      <span id="lightbox-caption">Foto</span>
+      <span id="lightbox-source" class="text-slate-400 ml-1"></span>
+    </div>
+    <div class="flex items-center gap-2 shrink-0">
+      <span id="lightbox-counter" class="text-xs font-mono bg-white/10 px-2.5 py-1 rounded-full">1 / 1</span>
+      <a id="lightbox-download" download="foto.jpg" title="Unduh Foto"
+        class="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white transition">
+        <i data-lucide="download" class="w-4 h-4"></i>
+      </a>
+      <button type="button" onclick="closeLightbox()" title="Tutup (Esc)"
+        class="p-2 rounded-lg bg-white/10 hover:bg-rose-600 text-white transition">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+    </div>
+  </div>
+
+  <div class="relative w-full max-w-4xl flex items-center justify-center flex-1 min-h-0">
+    <button type="button" id="lightbox-prev" onclick="lightboxPrev()" title="Foto Sebelumnya (←)"
+      class="absolute left-2 z-10 p-2.5 rounded-full bg-black/60 hover:bg-black/80 text-white border border-white/20 transition">
+      <i data-lucide="chevron-left" class="w-5 h-5"></i>
+    </button>
+
+    <img id="lightbox-img" src="" alt=""
+      class="max-h-[78vh] max-w-full object-contain rounded-xl shadow-2xl border border-white/15" />
+
+    <button type="button" id="lightbox-next" onclick="lightboxNext()" title="Foto Berikutnya (→)"
+      class="absolute right-2 z-10 p-2.5 rounded-full bg-black/60 hover:bg-black/80 text-white border border-white/20 transition">
+      <i data-lucide="chevron-right" class="w-5 h-5"></i>
+    </button>
+  </div>
+</div>
+	
 <!-- FOOTER -->
 <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-4 mt-auto">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
@@ -5108,10 +5155,89 @@ function deleteSavedProposal(id) {
   });
 }
 
-function window__openLightboxByProposal(id, idx) {
-  // Fungsi placeholder
-}
+	// ============== LIGHTBOX ZOOM FOTO ==============
+	let lightboxState = {
+	  photos: [],
+	  currentIndex: 0,
+	  sourceLabel: ''
+	};
 
+	function openLightbox(photos, startIndex = 0, sourceLabel = '') {
+	  if (!photos || photos.length === 0) return;
+
+	  lightboxState.photos = photos;
+	  lightboxState.currentIndex = Math.max(0, Math.min(startIndex, photos.length - 1));
+	  lightboxState.sourceLabel = sourceLabel;
+
+	  renderLightbox();
+	  document.getElementById('photo-lightbox').classList.remove('hidden');
+	  document.body.style.overflow = 'hidden';
+	  lucide.createIcons();
+	}
+
+	function renderLightbox() {
+	  const { photos, currentIndex, sourceLabel } = lightboxState;
+	  const photo = photos[currentIndex];
+	  if (!photo) return;
+
+	  const imgEl = document.getElementById('lightbox-img');
+	  imgEl.src = photo.dataUrl;
+	  imgEl.alt = photo.caption || `Foto ${currentIndex + 1}`;
+
+	  document.getElementById('lightbox-caption').textContent = photo.caption || `Foto ${currentIndex + 1}`;
+	  document.getElementById('lightbox-counter').textContent = `${currentIndex + 1} / ${photos.length}`;
+	  document.getElementById('lightbox-source').textContent = sourceLabel ? `• ${sourceLabel}` : '';
+
+	  const dlEl = document.getElementById('lightbox-download');
+	  dlEl.href = photo.dataUrl;
+	  const safeCaption = (photo.caption || `foto_${currentIndex + 1}`)
+		.replace(/[^a-zA-Z0-9]/g, '_').slice(0, 40);
+	  dlEl.download = `Foto_Lapangan_${safeCaption}_${currentIndex + 1}.jpg`;
+
+	  const prevBtn = document.getElementById('lightbox-prev');
+	  const nextBtn = document.getElementById('lightbox-next');
+	  if (photos.length <= 1) {
+		prevBtn.style.display = 'none';
+		nextBtn.style.display = 'none';
+	  } else {
+		prevBtn.style.display = '';
+		nextBtn.style.display = '';
+	  }
+	}
+
+	function closeLightbox() {
+	  document.getElementById('photo-lightbox').classList.add('hidden');
+	  document.body.style.overflow = '';
+	  lightboxState.photos = [];
+	  lightboxState.currentIndex = 0;
+	}
+
+	function lightboxNext() {
+	  if (lightboxState.photos.length <= 1) return;
+	  lightboxState.currentIndex = (lightboxState.currentIndex + 1) % lightboxState.photos.length;
+	  const imgEl = document.getElementById('lightbox-img');
+	  imgEl.style.animation = 'none';
+	  void imgEl.offsetWidth;
+	  imgEl.style.animation = '';
+	  renderLightbox();
+	}
+
+	function lightboxPrev() {
+	  if (lightboxState.photos.length <= 1) return;
+	  lightboxState.currentIndex = (lightboxState.currentIndex - 1 + lightboxState.photos.length) % lightboxState.photos.length;
+	  const imgEl = document.getElementById('lightbox-img');
+	  imgEl.style.animation = 'none';
+	  void imgEl.offsetWidth;
+	  imgEl.style.animation = '';
+	  renderLightbox();
+	}
+	document.addEventListener('keydown', (e) => {
+	  const lb = document.getElementById('photo-lightbox');
+	  if (!lb || lb.classList.contains('hidden')) return;
+	  if (e.key === 'Escape') closeLightbox();
+	  else if (e.key === 'ArrowRight') lightboxNext();
+	  else if (e.key === 'ArrowLeft') lightboxPrev();
+	});
 </script>
 
 </body>
